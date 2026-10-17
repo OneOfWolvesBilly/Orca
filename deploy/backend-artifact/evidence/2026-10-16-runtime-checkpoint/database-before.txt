@@ -1,0 +1,2 @@
+version=11.8.3-MariaDB-ubu2404
+table-count=0

@@ -1,5 +1,20 @@
 # Deployment 03 - Versioned Backend Artifact Delivery
 
+## Runtime Verification Checkpoint (2026-10-16)
+
+The committed-source Java 21 run at `0a88d1d` exposed an auth-13 persisted-expiry
+precision regression. A deterministic RED test precedes the tested repair,
+which passes 232 backend and 15 reactor fixture tests on Temurin 21.0.10+7,
+plus 9 focused tests on MariaDB 11.8.3. These are repository-local runtime
+results. No committed staged candidate or new standalone artifact proof was
+produced. On 2026-10-17 the user authorized the joint repair/tests/evidence
+commit; local-main delivery remains separately gated before staging resumes. [Evidence and complete verification mapping](../../../deploy/backend-artifact/evidence/2026-10-16-runtime-checkpoint/README.md)
+record the exact source, runtime, remaining negative-proof gaps and reproducible
+commands. Published retrieval and ORCA-OPS-01 remain open; Core V1 is not released.
+This checkpoint supersedes earlier next-action statements, not their historical
+results or evidence-level limits.
+
+
 Status: Public audit repair Approved / Implemented (local verification); committed staged/runtime and publication proof pending.
 
 ## Local Implementation Checkpoint (2026-09-30)

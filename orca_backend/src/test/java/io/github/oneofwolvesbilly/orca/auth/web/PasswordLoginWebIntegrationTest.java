@@ -18,6 +18,12 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.time.Clock;
+import java.time.ZoneOffset;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Import;
+import org.springframework.context.annotation.Primary;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,7 +34,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest(classes = OrcaApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles("test")
+@Import(PasswordLoginWebIntegrationTest.PreciseClock.class)
 class PasswordLoginWebIntegrationTest {
+
+    @TestConfiguration(proxyBeanMethods = false)
+    static class PreciseClock {
+        @Bean
+        @Primary
+        Clock preciseClock() {
+            return Clock.fixed(Instant.parse("2026-10-15T00:00:00.123456789Z"), ZoneOffset.UTC);
+        }
+    }
 
     private static final String SESSION_EXPIRES_AT_HEADER = "Orca-Session-Expires-At";
 

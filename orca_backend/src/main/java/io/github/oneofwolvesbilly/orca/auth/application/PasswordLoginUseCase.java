@@ -64,7 +64,9 @@ public final class PasswordLoginUseCase {
         AuthenticatedSessionId sessionId = sessionIdGenerator.generate();
         AuthenticatedSession session = AuthenticatedSession.create(sessionId, authenticatedUserId, createdAt, expiresAt);
         sessionRepository.create(session);
-        return new PasswordLoginResult(sessionId, expiresAt);
+        AuthenticatedSession persistedSession = sessionRepository.findBySessionId(sessionId)
+                .orElseThrow(() -> new IllegalStateException("Created session could not be read"));
+        return new PasswordLoginResult(sessionId, persistedSession.expiresAt());
     }
 
     private LoginIdentifier parseLoginIdentifier(String value) {

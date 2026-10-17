@@ -53,6 +53,8 @@ Examples:
 - `docs/ddd/frontend/*` (frontend delivery support derivation notes)
 - `docs/ddd/deployment/*` (deployment runtime support derivation notes)
 - `docs/slice-map.md` (derived slice index)
+- `deploy/backend-artifact/evidence/**` (derived execution evidence only;
+  never a new behavior or release authority)
 - any roadmap/system-design notes
 
 Derived documents may be rewritten for clarity, but must remain consistent with specs.

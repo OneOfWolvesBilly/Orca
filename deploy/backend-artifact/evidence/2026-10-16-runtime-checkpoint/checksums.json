@@ -1,0 +1,20 @@
+{
+  "README.md": "0a8e1398599d0571ecfe1debea7e341535423161cdc4afadb95e360f5e47d531",
+  "attempted-proof.py": "63ec648754ba3185c05651648786b7a2f613953133f0981f33e5029f43ec05a2",
+  "attempted-resume.py": "0c24eecd81da638393219750df578e1f39b2f89fa7dca66660ea86c2efe8a0f0",
+  "contract-tests.log": "c4e0248cf1bc930a7a04cd224d83d9407487fa209cf2880480488ae14025b7ae",
+  "database-before.txt": "82bbbbbd418c913d7cb534468e84d333e224cb0629ed824c7e1558367e2f1b9a",
+  "image.json": "ebc9dacf5ec853dd28410dbdbb58b1506a34e31b3bd12b3277dac63bdbfa0955",
+  "java-version.txt": "df99e73ba1f223def82468e35abb72b272fb5201d9ca3f00f0a3a18c6b58ce2b",
+  "local-mariadb-history.txt": "f93f80ff341dc3c5e13fed22d231e075d2d710afdc546523de766df001e0fe82",
+  "precision-green-mariadb-summary.txt": "a86f25355cbd80b224e9d21c6d176a7c2c9cc82135c958a9d4acc0489cc61a6c",
+  "precision-green-reactor-summary.txt": "ad2464d1159aa8c1e7d18fc63b68e56a098bba8604b6bf7c374bd1fa6bf56c64",
+  "precision-red-summary.txt": "f36e4f538c7c720f2ccb02c4b3107c394a9812078db1842767e8ba89b5acdce1",
+  "python-tests.log": "99b0619b5cd78ae58862a34d90c44c5a1c1840bdd197550ca50a97b251da6f21",
+  "reactor-download-failed-summary.txt": "0871ef136f3ba7847215b11b77a8a24858da91763ad52dcbd3c63a78dbf8f87e",
+  "reactor-summary.txt": "7599715360c77b73f6f68b14bc35d0bb146821f4e896b58f362816d806a86cd0",
+  "regression-check.py": "ef5778e526deeafe3420cff2caecd9d072f3e8fc6eee60918b019e115abde5fc",
+  "result.json": "a5ac2dec07a9d5f240eeb70677801d95f2138a3eda6fccd7bea48581019a6428",
+  "verifier-tests.log": "70e86c462910fb272f0c44895783ec4e5b3d20f56f46a3224f538db6a198736b",
+  "version-tests.log": "dd69e5fac4370fcfcd23095c1885b8fc97fbc3eac9f9d7db6c25d52ba36b6089"
+}

@@ -1,0 +1,4 @@
+2026-10-16T06:28:44.033Z  INFO 98 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema `orca_proof`, now at version v8 (execution time 00:00.008s)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-10-16T06:28:45Z

@@ -1,0 +1,8 @@
+[INFO] BUILD FAILURE
+[INFO] Finished at: 2026-10-15T06:08:59Z
+[ERROR] 	Could not transfer artifact tools.jackson.core:jackson-databind:jar:3.0.3 from/to central (https://repo.maven.apache.org/maven2): Premature end of Content-Length delimited message body (expected: 1,860,536; received: 135,101)
+[ERROR] 	Could not transfer artifact org.apache.tomcat.embed:tomcat-embed-core:jar:11.0.15 from/to central (https://repo.maven.apache.org/maven2): Premature end of Content-Length delimited message body (expected: 3,581,196; received: 185,500)
+[ERROR] 	Could not transfer artifact org.apache.tomcat.embed:tomcat-embed-el:jar:11.0.15 from/to central (https://repo.maven.apache.org/maven2): Premature end of Content-Length delimited message body (expected: 270,004; received: 122,415)
+[ERROR] 	Could not transfer artifact org.springframework:spring-beans:jar:7.0.2 from/to central (https://repo.maven.apache.org/maven2): Premature end of Content-Length delimited message body (expected: 927,127; received: 835,584)
+[ERROR] 	Could not transfer artifact org.springframework:spring-webmvc:jar:7.0.2 from/to central (https://repo.maven.apache.org/maven2): Premature end of Content-Length delimited message body (expected: 1,102,253; received: 474,496)
+[ERROR] 	Could not transfer artifact org.springframework:spring-aop:jar:7.0.2 from/to central (https://repo.maven.apache.org/maven2): Premature end of Content-Length delimited message body (expected: 426,260; received: 321,151)

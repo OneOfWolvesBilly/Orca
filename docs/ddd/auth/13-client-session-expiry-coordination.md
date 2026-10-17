@@ -6,6 +6,23 @@ This note is **derived from**
 `docs/specs/auth/13-client-session-expiry-coordination.md`.
 It does not introduce new behavior.
 
+## Runtime Regression Checkpoint (2026-10-16)
+
+Java 21 exposed a difference between nanosecond application time and stored
+JDBC timestamp precision. The existing exact persisted-expiry contract remains
+unchanged. The tested repair reads the created session through the existing
+repository before constructing the successful application result; missing
+persisted state prevents a success result. There is no new repository API,
+schema, lifetime, cookie, credential or renewal behavior.
+
+Deterministic RED: a fixed nanosecond clock, lower-precision repository and
+missing persisted-result cases. GREEN: 232 backend plus 15 reactor fixture
+tests on Java 21; 9 focused application/web tests on MariaDB 11.8.3, including
+exact header/persisted-value equality and empty-schema Flyway V1–V8 migration.
+[Evidence](../../../deploy/backend-artifact/evidence/2026-10-16-runtime-checkpoint/README.md) is repository-local. The user authorized the joint repair commit on
+2026-10-17; local-main delivery and committed artifact verification remain pending. Existing completed behavior
+status does not claim that this follow-up repair has been delivered.
+
 ## Bounded Context
 
 **auth**
@@ -71,7 +88,8 @@ One successful login operation performs this sequence:
    behavior;
 3. create one `AuthenticatedSession` with that expiration;
 4. persist that session;
-5. return the same expiration through `PasswordLoginResult`;
+5. read the created session through the existing repository and return its
+   stored expiration through `PasswordLoginResult`;
 6. serialize that returned expiration at the HTTP boundary.
 
 The persisted session and successful application result must use the same

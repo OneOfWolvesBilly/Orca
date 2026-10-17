@@ -17,6 +17,8 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -133,6 +135,45 @@ class PasswordLoginUseCaseTest {
 
         assertEquals(LoginIdentifier.of("employee-login-001"), verifier.capturedIdentifier);
         assertEquals(SubmittedPassword.of("correct-password"), verifier.capturedPassword);
+    }
+
+    @Test
+    void result_uses_persisted_expiry_when_storage_has_lower_timestamp_precision() {
+        var repository = new PrecisionRepository(false);
+        PasswordLoginResult result = preciseLogin(repository).handle(
+                new PasswordLoginCommand("employee-login-001", "correct-password"));
+        assertEquals(repository.stored.expiresAt(), result.expiresAt());
+        assertEquals(SESSION_ID, result.sessionId());
+    }
+
+    @Test
+    void missing_persisted_session_cannot_produce_a_successful_login_result() {
+        assertThrows(IllegalStateException.class, () -> preciseLogin(new PrecisionRepository(true)).handle(
+                new PasswordLoginCommand("employee-login-001", "correct-password")));
+    }
+
+    private PasswordLoginUseCase preciseLogin(AuthenticatedSessionRepository repository) {
+        return new PasswordLoginUseCase(
+                new FakeLoginCredentialVerifier().accept("employee-login-001", "correct-password", AuthenticatedUserId.of("user-1")),
+                repository, () -> SESSION_ID, new FakeLoginFailureAuditRecordRepository(), () -> REFERENCE_ID,
+                Clock.fixed(NOW.plusNanos(123456789), ZoneOffset.UTC), SESSION_LIFETIME);
+    }
+
+    private static final class PrecisionRepository implements AuthenticatedSessionRepository {
+        private final boolean missing;
+        private AuthenticatedSession stored;
+        PrecisionRepository(boolean missing) { this.missing = missing; }
+        public void create(AuthenticatedSession session) {
+            stored = AuthenticatedSession.create(session.id(), session.authenticatedUserId(),
+                    session.createdAt().truncatedTo(ChronoUnit.SECONDS), session.expiresAt().truncatedTo(ChronoUnit.SECONDS));
+        }
+        public Optional<AuthenticatedSession> findBySessionId(AuthenticatedSessionId id) {
+            return missing || !stored.id().equals(id) ? Optional.empty() : Optional.of(stored);
+        }
+        public void saveRevocation(AuthenticatedSession session) { throw new UnsupportedOperationException(); }
+        public Optional<AuthenticatedUserId> findAuthenticatedUserIdBySessionId(AuthenticatedSessionId id, Instant now) {
+            throw new UnsupportedOperationException();
+        }
     }
 
     private static final class CapturingLoginCredentialVerifier implements LoginCredentialVerifier {

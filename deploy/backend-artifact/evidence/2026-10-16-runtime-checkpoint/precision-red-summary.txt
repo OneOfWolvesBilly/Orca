@@ -1,0 +1,5 @@
+2026-10-16T02:52:45.302Z  INFO 99 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.020s)
+[ERROR]   PasswordLoginWebIntegrationTest.login_returns_session_cookie_and_persisted_expiry_without_sensitive_details:112 expected: <2026-10-15T08:00:00.123457Z> but was: <2026-10-15T08:00:00.123456789Z>
+[ERROR] Tests run: 9, Failures: 3, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+[INFO] Finished at: 2026-10-16T02:52:46Z
