@@ -112,7 +112,8 @@ def create(repository, version, source_commit, level, output):
 
 def results(consumer, manifest, output):
     expected = json.loads(Path(manifest).read_text(), object_pairs_hook=unique_pairs)
-    suites = {"AuditArtifactConsumerTest": 6, "AuditPublicCompilationTest": 3, "PublishedArtifactConsumerTest": 4}
+    suites = {"AuditArtifactConsumerTest": 6, "AuditPublicCompilationTest": 3, "PublishedArtifactConsumerTest": 4,
+              "AuditArtifactFailureMatrixTest": 4, "ConsumerRuntimeFailureTest": 4}
     counts = {}
     for name, minimum in suites.items():
         report = Path(consumer) / "target/surefire-reports" / ("TEST-io.github.oneofwolvesbilly.orcaconsumer." + name + ".xml")

@@ -1,0 +1,52 @@
+[
+  {
+    "case": "missing-component",
+    "rejected": true,
+    "reason": "Missing or substituted component"
+  },
+  {
+    "case": "corrupt-jar",
+    "rejected": true,
+    "reason": "File is not a zip file"
+  },
+  {
+    "case": "changed-pom",
+    "rejected": true,
+    "reason": "Consumer POM coordinate mismatch"
+  },
+  {
+    "case": "missing-audit-class",
+    "rejected": true,
+    "reason": "Missing audit API member"
+  },
+  {
+    "case": "duplicate-archive-entry",
+    "rejected": true,
+    "reason": "Duplicate archive member"
+  },
+  {
+    "case": "conflicting-version",
+    "rejected": true,
+    "reason": "Multiple Orca versions in isolated repository"
+  },
+  {
+    "case": "wrong-origin",
+    "rejected": true,
+    "reason": "Component resolved outside selected repository"
+  },
+  {
+    "case": "wrong-source",
+    "rejected": true,
+    "reason": "Source commit mismatch"
+  },
+  {
+    "case": "wrong-runtime",
+    "rejected": true,
+    "reason": "Compatibility evidence mismatch"
+  },
+  {
+    "case": "wrong-hash",
+    "rejected": true,
+    "reason": "Component checksum mismatch"
+  }
+]

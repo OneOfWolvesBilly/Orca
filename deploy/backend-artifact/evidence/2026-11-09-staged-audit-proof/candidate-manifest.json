@@ -1,0 +1,26 @@
+{
+  "compatibility": {
+    "audit.public-api": "io.github.oneofwolvesbilly.orca.referencecore.application.AuditActorId,io.github.oneofwolvesbilly.orca.referencecore.application.AuditEventType,io.github.oneofwolvesbilly.orca.referencecore.application.AuditOutcome,io.github.oneofwolvesbilly.orca.referencecore.application.AuditMetadataEntry,io.github.oneofwolvesbilly.orca.referencecore.application.AuditMetadata,io.github.oneofwolvesbilly.orca.referencecore.application.AuditRecord,io.github.oneofwolvesbilly.orca.referencecore.application.AuditRecorder",
+    "database.product": "MariaDB",
+    "database.verified-versions": "MariaDB 11.8.3-MariaDB-ubu2404",
+    "embedded-auth.public-api": "AuthenticatedActor,EnableOrcaEmbeddedAuth,OrcaProtectedCommand",
+    "java.release": "21",
+    "java.verified-runtimes": "openjdk version \"21.0.10\" 2026-01-20 LTS",
+    "migration.current": "V8",
+    "migration.supported-starts": "empty,current",
+    "orca.source-commit": "f60772e357ac5086ecd40d7b8bf3b2c194e445a8",
+    "orca.version": "0.1.0",
+    "spring-boot.supported": "4.0.1",
+    "unsupported-combinations": "Java below 21; Spring Boot outside 4.0.x; databases other than MariaDB; migrations newer than V8"
+  },
+  "coordinate": "io.github.oneofwolvesbilly:orca:0.1.0",
+  "evidenceLevel": "staged",
+  "format": 1,
+  "sha256": {
+    "orca-0.1.0-javadoc.jar": "10b7e3b16c0112c2694d1f76160236c619c28c14a4e7eb1c7f5859eb1949349a",
+    "orca-0.1.0-sources.jar": "51c557848fdd8debd014c37f1329966a93d914aa5d0ef7bb215328190973fe84",
+    "orca-0.1.0.jar": "10b7482db901b443bdaec069358c87d70315a47b433c32cd61745e4184f5988a",
+    "orca-0.1.0.pom": "c71253153571b80979c01fb66065607fc361409ba76767be5f5a26fe9c476f31"
+  },
+  "sourceCommit": "f60772e357ac5086ecd40d7b8bf3b2c194e445a8"
+}

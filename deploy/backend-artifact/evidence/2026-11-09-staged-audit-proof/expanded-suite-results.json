@@ -1,0 +1,37 @@
+[
+  {
+    "name": "io.github.oneofwolvesbilly.orcaconsumer.AuditArtifactConsumerTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orcaconsumer.AuditArtifactFailureMatrixTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orcaconsumer.AuditPublicCompilationTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orcaconsumer.ConsumerRuntimeFailureTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orcaconsumer.PublishedArtifactConsumerTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  }
+]

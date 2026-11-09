@@ -1,0 +1,15 @@
+{
+  "deploy/backend-artifact/bin/ConsumerSourceBoundary.java": "f056da9bc91e7b680e55ba7f0dc54c6c5129ba8d3714bd7d395db8ff567e8dc5",
+  "deploy/backend-artifact/bin/verify-release-candidate.sh": "76b963574bf77b715811577c80bc51d5437a78040f6113a3acef6613b8e3c283",
+  "deploy/backend-artifact/bin/verify_artifact.py": "260c10ffc979afef3222886719b6744c929e0e2f6ab3afa742c4b1639dbbaa86",
+  "deploy/backend-artifact/consumer-fixture/pom.xml": "73863dd28da683b7d9e925759d826a062e08e66f688b7cfb18ef3ece6a01c4c3",
+  "deploy/backend-artifact/consumer-fixture/src/main/java/io/github/oneofwolvesbilly/orcaconsumer/PublishedArtifactConsumerApplication.java": "de4cec54d636a2d702f93350eda9fcb185a1ec1ff6b21bd8b1e0ef411ee93784",
+  "deploy/backend-artifact/consumer-fixture/src/main/java/io/github/oneofwolvesbilly/orcaconsumer/PublishedArtifactConsumerController.java": "138e874bdd311d1b40e8c40d185882b608c858c88e00d863f40a5c7ea4501d48",
+  "deploy/backend-artifact/consumer-fixture/src/main/java/io/github/oneofwolvesbilly/orcaconsumer/RecordingActorCommand.java": "da7a657746286f4ec2528ad54257bca31b1a52e4d9b50a42b53680a164374067",
+  "deploy/backend-artifact/consumer-fixture/src/test/java/io/github/oneofwolvesbilly/orcaconsumer/AuditArtifactConsumerTest.java": "4235f62d5391a7416d75cb942ee02a265c7aa874d6c9aa595cac003755f0fbf8",
+  "deploy/backend-artifact/consumer-fixture/src/test/java/io/github/oneofwolvesbilly/orcaconsumer/AuditArtifactFailureMatrixTest.java": "fd8988d5b7f75e9b75e2ce3d883386ebea8dae1b47fd6f261c6014d15634c50a",
+  "deploy/backend-artifact/consumer-fixture/src/test/java/io/github/oneofwolvesbilly/orcaconsumer/AuditPublicCompilationTest.java": "f002cbcb3cd02964870787946b4005a804a6abbec65af9ba0103c496974f79fe",
+  "deploy/backend-artifact/consumer-fixture/src/test/java/io/github/oneofwolvesbilly/orcaconsumer/ConsumerRuntimeFailureTest.java": "3b5a357690ba0e7b51ed15025dc65112846fd5760c523a2b499916c12531c2a2",
+  "deploy/backend-artifact/consumer-fixture/src/test/java/io/github/oneofwolvesbilly/orcaconsumer/PublishedArtifactConsumerTest.java": "d079570c4b8714efcb487644fd8e50c750210ed5f8ba9cfc339fc7224dcbdf24",
+  "deploy/backend-artifact/consumer-fixture/src/test/resources/application-test.yml": "0c916d1f074287cbde5f7a12b429751dbd9e453ed5d88dc4bc700c20e7affbcc"
+}

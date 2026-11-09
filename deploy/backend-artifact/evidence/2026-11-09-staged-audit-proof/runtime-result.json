@@ -1,0 +1,14 @@
+{
+  "evidenceLevel": "staged",
+  "sourceCommit": "f60772e357ac5086ecd40d7b8bf3b2c194e445a8",
+  "version": "0.1.0",
+  "java": "openjdk version \"21.0.10\" 2026-01-20 LTS\nOpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.10+7 (build 21.0.10+7-LTS, mixed mode, sharing)",
+  "database": "11.8.3-MariaDB-ubu2404",
+  "springBoot": "4.0.1",
+  "emptySchemaBeforeFirstStartup": true,
+  "independentApplicationStarts": 2,
+  "freshMavenRepositories": 2,
+  "unchangedMigrationHistory": true,
+  "migrationCount": 8,
+  "published": false
+}

@@ -1,0 +1,7 @@
+[INFO] BUILD FAILURE
+[ERROR] 	Could not find artifact io.github.oneofwolvesbilly:orca:jar:0.0.20261109 in orca-under-test (file://${ORCA_PROOF_ROOT}/candidate)
+[ERROR] 	Could not find artifact io.github.oneofwolvesbilly:orca:jar:0.0.20261109 in central (https://repo.maven.apache.org/maven2)
+[ERROR] 	Could not find artifact io.github.oneofwolvesbilly:orca:jar:sources:0.0.20261109 in orca-under-test (file://${ORCA_PROOF_ROOT}/candidate)
+[ERROR] 	Could not find artifact io.github.oneofwolvesbilly:orca:jar:sources:0.0.20261109 in central (https://repo.maven.apache.org/maven2)
+[ERROR] 	Could not find artifact io.github.oneofwolvesbilly:orca:jar:javadoc:0.0.20261109 in orca-under-test (file://${ORCA_PROOF_ROOT}/candidate)
+[ERROR] 	Could not find artifact io.github.oneofwolvesbilly:orca:jar:javadoc:0.0.20261109 in central (https://repo.maven.apache.org/maven2)

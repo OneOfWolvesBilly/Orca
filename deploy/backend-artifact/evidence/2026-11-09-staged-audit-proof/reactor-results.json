@@ -1,0 +1,401 @@
+[
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.api.AuthenticatedActorTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.application.ConfirmProvisioningIdentityVerificationUseCaseTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.application.EstablishCurrentUserContextUseCaseTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.application.LogoutSessionUseCaseTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.application.PasswordLoginUseCaseTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.application.ProvisionRegisteredUserIdentityUseCaseTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.application.ResolveCurrentUserContextFromSessionUseCaseTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.domain.AuthenticatedSessionIdTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.domain.AuthenticatedSessionTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.domain.AuthenticatedUserIdTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.domain.CurrentUserContextTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.domain.LoginFailureAuditRecordTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.domain.LoginFailureReferenceIdTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.domain.LoginIdentifierTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.domain.ProvisioningVerificationRequestIdTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.domain.ProvisioningVerificationRequestTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.domain.RegisteredUserIdentityTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.domain.SubmittedPasswordTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.domain.VerificationCodeTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcAuthSystemRoleDirectoryTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcAuthenticatedSessionRepositoryTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcLoginCredentialVerifierTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcLoginFailureAuditRecordRepositoryTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcProvisioningVerificationRequestRepositoryTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcRegisteredUserIdentityRepositoryTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.infrastructure.spring.EmbeddedProtectedCommandStartupValidatorTest",
+    "tests": "13",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.web.CurrentUserContextArgumentResolverTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.web.CurrentUserContextInterceptorTest",
+    "tests": "13",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.web.CurrentUserContextResolverTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.web.LogoutSessionWebIntegrationTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.auth.web.PasswordLoginWebIntegrationTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.application.AcceptInvitationUseCaseTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.application.CreateGroupUseCaseTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.application.InviteMemberUseCaseTest",
+    "tests": "8",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.application.RejectInvitationUseCaseTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.application.RevokeInvitationUseCaseTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.domain.GroupAcceptInvitationTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.domain.GroupCreationTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.domain.GroupInvitationIdTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.domain.GroupInviteMemberTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.domain.GroupRejectInvitationTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.domain.GroupRevokeInvitationTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.infrastructure.auth.AuthRegisteredUserDirectoryAdapterTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.infrastructure.persistence.JdbcGroupRepositoryAdapterTest",
+    "tests": "7",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.web.OrganizationCommandControllerValidationTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.organization.web.OrganizationWebApiIntegrationTest",
+    "tests": "14",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.referencecore.application.AuditPublicContractTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.referencecore.application.AuditRecordTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.referencecore.application.AuditRecorderTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.referencecore.application.ClientDiagnosticRecordTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.referencecore.application.LookupClientDiagnosticUseCaseTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.referencecore.application.RecordClientDiagnosticUseCaseTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.referencecore.infrastructure.persistence.JdbcClientDiagnosticRecordRepositoryTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.referencecore.web.ClientDiagnosticWebIntegrationTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.referencecore.web.OrganizationFailureTranslationTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orca.referencecore.web.StableApiErrorContractIntegrationTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "name": "io.github.oneofwolvesbilly.orcafixture.EmbeddedAuthConsumerContractTest",
+    "tests": "15",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  }
+]

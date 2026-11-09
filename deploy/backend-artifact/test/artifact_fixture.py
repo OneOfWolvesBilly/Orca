@@ -44,7 +44,7 @@ def make_fixture(repository, manifest):
 def make_reports(consumer):
     reports = Path(consumer) / "target/surefire-reports"
     reports.mkdir(parents=True, exist_ok=True)
-    for name, count in [("AuditArtifactConsumerTest", 6), ("AuditPublicCompilationTest", 3), ("PublishedArtifactConsumerTest", 4)]:
+    for name, count in [("AuditArtifactConsumerTest", 6), ("AuditPublicCompilationTest", 3), ("PublishedArtifactConsumerTest", 4), ("AuditArtifactFailureMatrixTest", 4), ("ConsumerRuntimeFailureTest", 4)]:
         full_name = "io.github.oneofwolvesbilly.orcaconsumer." + name
         (reports / ("TEST-" + full_name + ".xml")).write_text(
             f'<testsuite name="{full_name}" tests="{count}" failures="0" errors="0" skipped="0"/>')

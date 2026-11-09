@@ -1,6 +1,23 @@
 # Orca Workflow Map
 
-## Runtime Verification Checkpoint (2026-10-16)
+## Current Staged Verification (2026-11-09)
+
+Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private
+staged artifact proof for `io.github.oneofwolvesbilly:orca:0.1.0` on Temurin
+21.0.10+7, Spring Boot 4.0.1 and MariaDB 11.8.3. Two fresh-repository consumers
+prove empty/current-schema startup; the expanded guarded consumer passes 21
+tests, including A1-A5 and actual configuration failure cases. The report gate
+repair passes 47 Python tests and 84 shell checks after two observed RED tests.
+[Complete mapping, provenance, checksums and remaining gates](../../deploy/backend-artifact/evidence/2026-11-09-staged-audit-proof/README.md).
+
+This supersedes earlier pending-staged/runtime statements. Older dated
+checkpoints remain historical evidence. The candidate bytes come from the
+committed source above; the user authorized the joint consumer-test, verifier
+and evidence commit after verification. Local-main delivery remains separately gated. Published retrieval and ORCA-OPS-01 remain open;
+Core V1 is not released. `0.1.0` is private staging, not a public version decision.
+
+
+## Historical Runtime Verification Checkpoint (2026-10-16)
 
 The committed-source Java 21 run at `0a88d1d` exposed an auth-13 persisted-expiry
 precision regression. A deterministic RED test precedes the tested repair,
@@ -177,7 +194,7 @@ Explicit unknowns:
 ## Workflow: Embedded Core Authentication Consumption
 
 Status: embedded behavior and release tooling baseline implemented / public
-audit artifact repair locally implemented and verified; committed staged/runtime and publication proof pending / Core V1
+audit artifact repair locally implemented and verified; committed staged/runtime proof passed; publication proof pending / Core V1
 not released. Audit consumer proof, safe structured logging, GitHub Packages
 publication and authenticated clean-consumer retrieval remain open gates.
 
@@ -244,7 +261,7 @@ Core MVP / V1 alignment:
   implemented public-boundary and fixture outcomes.
 - `reference-core-03` has an implemented audit envelope/port baseline; its
   owner-approved public artifact amendment is locally implemented and verified;
-  committed staged and published verification remain pending.
+  committed staged verification passes; published verification remains pending.
 - `deployment-03` has implemented release tooling and staged auth/migration
   verification. Its coordinated audit consumer repair passes local implementation/TDD and a
   standalone development-artifact consumer; release evidence remains pending.
@@ -257,7 +274,7 @@ Core MVP / V1 alignment:
 
 Known gaps:
 
-- committed staged/runtime and published proof of the locally implemented public
+- published proof of the staged-verified public
   audit contract in reference-core-03 / deployment-03;
 - separately authorized GitHub Packages publication and exact authenticated
   package retrieval proof;
@@ -557,7 +574,7 @@ Explicit unknowns:
 ## Workflow: Reusable Audit Recording Boundary
 
 Status: reusable baseline and public artifact repair locally implemented and verified;
-committed staged and published proof pending / workflow-specific emission not yet adopted.
+committed staged proof passed; published proof pending / workflow-specific emission not yet adopted.
 
 Primary actor:
 
@@ -614,13 +631,12 @@ Public artifact repair:
   consumer-provided recorder without copied source or unsupported dependencies.
 - Reference-core-03 owns the API and preserved validation/failure/safety rules;
   deployment-03 owns independent artifact proof. Local TDD/implementation and
-  development-artifact verification pass; committed staged and published
-  verification remain open.
+  development-artifact verification pass; committed staged verification passes; published verification remains open.
 - No auth/organization audit adoption or logging/correlation is included.
 
 Known gaps:
 
-- independent public audit consumption through staged and published artifacts;
+- published public audit consumption; staged consumption now passes;
 - storage adapters
 - workflow-specific audit emission from auth or organization commands
 - audit lookup, retention, and access policy

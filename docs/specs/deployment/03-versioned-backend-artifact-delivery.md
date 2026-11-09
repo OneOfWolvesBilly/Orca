@@ -1,6 +1,23 @@
 # Deployment 03 - Versioned Backend Artifact Delivery
 
-## Runtime Verification Checkpoint (2026-10-16)
+## Current Staged Verification (2026-11-09)
+
+Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private
+staged artifact proof for `io.github.oneofwolvesbilly:orca:0.1.0` on Temurin
+21.0.10+7, Spring Boot 4.0.1 and MariaDB 11.8.3. Two fresh-repository consumers
+prove empty/current-schema startup; the expanded guarded consumer passes 21
+tests, including A1-A5 and actual configuration failure cases. The report gate
+repair passes 47 Python tests and 84 shell checks after two observed RED tests.
+[Complete mapping, provenance, checksums and remaining gates](../../../deploy/backend-artifact/evidence/2026-11-09-staged-audit-proof/README.md).
+
+This supersedes earlier pending-staged/runtime statements. Older dated
+checkpoints remain historical evidence. The candidate bytes come from the
+committed source above; the user authorized the joint consumer-test, verifier
+and evidence commit after verification. Local-main delivery remains separately gated. Published retrieval and ORCA-OPS-01 remain open;
+Core V1 is not released. `0.1.0` is private staging, not a public version decision.
+
+
+## Historical Runtime Verification Checkpoint (2026-10-16)
 
 The committed-source Java 21 run at `0a88d1d` exposed an auth-13 persisted-expiry
 precision regression. A deterministic RED test precedes the tested repair,
@@ -15,7 +32,7 @@ This checkpoint supersedes earlier next-action statements, not their historical
 results or evidence-level limits.
 
 
-Status: Public audit repair Approved / Implemented (local verification); committed staged/runtime and publication proof pending.
+Status: Public audit repair Approved / Implemented; committed staged Java 21/MariaDB proof passed; published proof pending.
 
 ## Local Implementation Checkpoint (2026-09-30)
 
@@ -837,9 +854,8 @@ TDD and release implementation were explicitly authorized and verified on
 - closing or tombstoning `ORCA-DELIVERY-01` before GitHub package publication
   and authenticated retrieval evidence exists.
 
-Repair implementation and TDD are authorized and locally verified. The remaining
-release proof requires a
-candidate built from a committed source state with exact verified Java and
-MariaDB versions, including public audit consumption. GitHub Packages publication
-and authenticated package retrieval still require separate explicit
-authorization.
+Repair implementation and TDD are authorized and verified. The committed staged
+candidate now passes exact Java 21/MariaDB independent public audit, auth/error
+and migration proof. The user authorized committing the verification-only coverage and report-gate
+changes; local-main delivery remains separately gated. GitHub Packages publication and authenticated package retrieval
+remain unverified and require separate explicit authorization.

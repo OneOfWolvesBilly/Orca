@@ -1,0 +1,20 @@
+{
+  "buildEvidenceLevel": "staged",
+  "consumerTests": {
+    "AuditArtifactConsumerTest": 6,
+    "AuditArtifactFailureMatrixTest": 4,
+    "AuditPublicCompilationTest": 3,
+    "ConsumerRuntimeFailureTest": 4,
+    "PublishedArtifactConsumerTest": 4
+  },
+  "coordinate": "io.github.oneofwolvesbilly:orca:0.1.0",
+  "releaseComplete": false,
+  "sha256": {
+    "orca-0.1.0-javadoc.jar": "10b7e3b16c0112c2694d1f76160236c619c28c14a4e7eb1c7f5859eb1949349a",
+    "orca-0.1.0-sources.jar": "51c557848fdd8debd014c37f1329966a93d914aa5d0ef7bb215328190973fe84",
+    "orca-0.1.0.jar": "10b7482db901b443bdaec069358c87d70315a47b433c32cd61745e4184f5988a",
+    "orca-0.1.0.pom": "c71253153571b80979c01fb66065607fc361409ba76767be5f5a26fe9c476f31"
+  },
+  "sourceCommit": "f60772e357ac5086ecd40d7b8bf3b2c194e445a8",
+  "sourceCommitRole": "candidate"
+}

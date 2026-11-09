@@ -1,0 +1,8 @@
+{
+  "java21SourceGuard": "passed",
+  "finalMigrationHistoryUnchanged": true,
+  "dedicatedContainerRemoved": true,
+  "dedicatedNetworkRemoved": true,
+  "temporaryCredentialFilesRemoved": true,
+  "existingContainersAndVolumesUntouched": true
+}

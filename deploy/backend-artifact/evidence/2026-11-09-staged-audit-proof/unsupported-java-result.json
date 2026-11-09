@@ -1,0 +1,21 @@
+{
+  "image": "eclipse-temurin@sha256:2a996a534890f1bee252fab23a0c01e773e9e1dc0e4700e8f0f6a2697c6cbf76",
+  "runtime": "openjdk version \"17.0.21\" 2026-10-20\nOpenJDK Runtime Environment Temurin-17.0.21+9 (build 17.0.21+9)\nOpenJDK 64-Bit Server VM Temurin-17.0.21+9 (build 17.0.21+9, mixed mode, sharing)\n",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "-v",
+    "${ORCA_PROOF_ROOT}/candidate:/candidate:ro",
+    "eclipse-temurin@sha256:2a996a534890f1bee252fab23a0c01e773e9e1dc0e4700e8f0f6a2697c6cbf76",
+    "java",
+    "-cp",
+    "/candidate/io/github/oneofwolvesbilly/orca/0.1.0/orca-0.1.0.jar",
+    "io.github.oneofwolvesbilly.orca.referencecore.application.AuditActorId"
+  ],
+  "exitCode": 1,
+  "output": "Error: LinkageError occurred while loading main class io.github.oneofwolvesbilly.orca.referencecore.application.AuditActorId\n\tjava.lang.UnsupportedClassVersionError: io/github/oneofwolvesbilly/orca/referencecore/application/AuditActorId has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0\n",
+  "expectedRejection": true
+}

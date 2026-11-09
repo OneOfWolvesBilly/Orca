@@ -173,6 +173,18 @@ class ConsumerEvidenceTest(unittest.TestCase):
         self.assertEqual(6, evidence["consumerTests"]["AuditArtifactConsumerTest"])
         self.assertFalse(evidence["releaseComplete"])
 
+    def test_missing_expanded_audit_matrix_cannot_be_success(self):
+        report = self.report.with_name("TEST-io.github.oneofwolvesbilly.orcaconsumer.AuditArtifactFailureMatrixTest.xml")
+        report.unlink()
+        self.assertNotEqual(0, self.result().returncode)
+        self.assertFalse(self.output.exists())
+
+    def test_missing_runtime_failure_matrix_cannot_be_success(self):
+        report = self.report.with_name("TEST-io.github.oneofwolvesbilly.orcaconsumer.ConsumerRuntimeFailureTest.xml")
+        report.unlink()
+        self.assertNotEqual(0, self.result().returncode)
+        self.assertFalse(self.output.exists())
+
     def test_missing_report_cannot_be_maven_success(self):
         self.report.unlink()
         self.assertNotEqual(0, self.result().returncode)

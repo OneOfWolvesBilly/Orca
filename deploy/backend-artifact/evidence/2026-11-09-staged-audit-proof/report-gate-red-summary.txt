@@ -1,0 +1,21 @@
+.........................F.F...................
+======================================================================
+FAIL: test_missing_expanded_audit_matrix_cannot_be_success (test_artifact_inventory.ConsumerEvidenceTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${ORCA_SOURCE_ROOT}/deploy/backend-artifact/test/test_artifact_inventory.py", line 179, in test_missing_expanded_audit_matrix_cannot_be_success
+    self.assertNotEqual(0, self.result().returncode)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_missing_runtime_failure_matrix_cannot_be_success (test_artifact_inventory.ConsumerEvidenceTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${ORCA_SOURCE_ROOT}/deploy/backend-artifact/test/test_artifact_inventory.py", line 185, in test_missing_runtime_failure_matrix_cannot_be_success
+    self.assertNotEqual(0, self.result().returncode)
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 47 tests in 11.452s
+
+FAILED (failures=2)

@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "f60772e357ac5086ecd40d7b8bf3b2c194e445a8",
+  "host": "macOS 26.6.2 arm64",
+  "hostJava": "Corretto 22.0.2 /usr/bin/java",
+  "node": "20.17.0 /usr/local/bin/node",
+  "npm": "10.8.2 /usr/local/bin/npm",
+  "docker": "28.5.1 daemon available aarch64",
+  "compose": "2.40.2-desktop.1",
+  "kubectl": "1.35.3",
+  "minikube": "1.38.1",
+  "hostMariaDBMySQL": "not found",
+  "existingEnvironment": "deploy/local/.env.local present, not read or reused",
+  "ports": "3306/8080/5173/3000 have no listeners; no host ports published by proof",
+  "strategy": "isolated Java21/MariaDB fixed images, dedicated Docker network and tmpfs DB, external mode0600 credentials; existing containers/volumes untouched",
+  "evidenceLevel": "staged verification in progress",
+  "publicationAuthorized": false
+}

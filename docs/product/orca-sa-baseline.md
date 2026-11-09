@@ -1,6 +1,23 @@
 # Orca Product / SA Baseline
 
-## Runtime Verification Checkpoint (2026-10-16)
+## Current Staged Verification (2026-11-09)
+
+Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private
+staged artifact proof for `io.github.oneofwolvesbilly:orca:0.1.0` on Temurin
+21.0.10+7, Spring Boot 4.0.1 and MariaDB 11.8.3. Two fresh-repository consumers
+prove empty/current-schema startup; the expanded guarded consumer passes 21
+tests, including A1-A5 and actual configuration failure cases. The report gate
+repair passes 47 Python tests and 84 shell checks after two observed RED tests.
+[Complete mapping, provenance, checksums and remaining gates](../../deploy/backend-artifact/evidence/2026-11-09-staged-audit-proof/README.md).
+
+This supersedes earlier pending-staged/runtime statements. Older dated
+checkpoints remain historical evidence. The candidate bytes come from the
+committed source above; the user authorized the joint consumer-test, verifier
+and evidence commit after verification. Local-main delivery remains separately gated. Published retrieval and ORCA-OPS-01 remain open;
+Core V1 is not released. `0.1.0` is private staging, not a public version decision.
+
+
+## Historical Runtime Verification Checkpoint (2026-10-16)
 
 The committed-source Java 21 run at `0a88d1d` exposed an auth-13 persisted-expiry
 precision regression. A deterministic RED test precedes the tested repair,
@@ -101,21 +118,21 @@ product-specific shortcut.
 - `reference-core-01` supplies the implemented stable API error contract.
 - `reference-core-03` supplies the implemented product-neutral audit envelope
   and replaceable recording port. Its public artifact amendment SDD and DDD are complete;
-  implementation and a real independent development-artifact consumer are locally verified; committed staged and published proof remain pending.
+  implementation and a real independent development-artifact consumer are locally verified; committed staged proof passes; published proof remains pending.
 - `frontend-03` supplies the implemented reusable React login composition and
   bounded branding contract.
 - `frontend-04` supplies the implemented product-neutral React fixture login,
   protected-command, expiry-coordination, and logout proof.
 - `deployment-03` supplies implemented release tooling, component assembly,
   and isolated staged auth/migration verification. Its audit delivery repair
-  public audit implementation is locally verified; committed staged audit proof and final release compatibility evidence remain pending. Test-only staging is not published-version evidence.
+  public audit implementation is locally verified; committed staged audit proof passes; published release evidence remains pending. Test-only staging is not published-version evidence.
 
 ### Open V1 Release Gates
 
 1. The coordinated `reference-core-03` public-boundary amendment and
    `deployment-03` delivery repair has passed local implementation/TDD and
-   development-artifact consumer verification. It must still pass committed
-   staged and published artifact verification with exact runtime evidence. This is the
+   development-artifact consumer verification. Committed staged artifact verification with exact Java 21/MariaDB evidence
+   now passes; published artifact verification remains required. This is the
    existing Core audit consumption outcome, not broader workflow audit adoption.
 2. `ORCA-OPS-01` must be split through slice intake and complete the smallest
    authoritative outcome that proves safe structured application logging and
@@ -519,7 +536,7 @@ Required safety boundaries:
 ### Audit and Operational Support
 
 Status: reusable audit baseline implemented / public artifact amendment SDD/DDD
-and local implementation complete; committed staged and published verification pending / broader workflow adoption remains a gap.
+and local implementation complete; committed staged verification passed; published verification pending / broader workflow adoption remains a gap.
 
 Purpose:
 

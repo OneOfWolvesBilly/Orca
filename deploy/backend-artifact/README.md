@@ -1,6 +1,23 @@
 # Backend artifact release candidate
 
-## Runtime Verification Checkpoint (2026-10-16)
+## Current Staged Verification (2026-11-09)
+
+Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private
+staged artifact proof for `io.github.oneofwolvesbilly:orca:0.1.0` on Temurin
+21.0.10+7, Spring Boot 4.0.1 and MariaDB 11.8.3. Two fresh-repository consumers
+prove empty/current-schema startup; the expanded guarded consumer passes 21
+tests, including A1-A5 and actual configuration failure cases. The report gate
+repair passes 47 Python tests and 84 shell checks after two observed RED tests.
+[Complete mapping, provenance, checksums and remaining gates](evidence/2026-11-09-staged-audit-proof/README.md).
+
+This supersedes earlier pending-staged/runtime statements. Older dated
+checkpoints remain historical evidence. The candidate bytes come from the
+committed source above; the user authorized the joint consumer-test, verifier
+and evidence commit after verification. Local-main delivery remains separately gated. Published retrieval and ORCA-OPS-01 remain open;
+Core V1 is not released. `0.1.0` is private staging, not a public version decision.
+
+
+## Historical Runtime Verification Checkpoint (2026-10-16)
 
 The committed-source Java 21 run at `0a88d1d` exposed an auth-13 persisted-expiry
 precision regression. A deterministic RED test precedes the tested repair,
@@ -62,7 +79,7 @@ directory, excludes generated classes/JARs/target output, parses Java imports
 and qualified references against the exact three auth plus seven audit types,
 and starts with a fresh Maven repository. Maven strict checksums, the retained
 manifest, complete JAR/POM/sources/Javadoc inventory, resolution origin, and
-successful audit/compilation/auth/migration test reports must all pass. Maven
+successful audit/compilation/auth/migration/runtime-failure test reports must all pass. Maven
 success without the expected reports is insufficient.
 
 `ORCA_RELEASE_EVIDENCE_OUTPUT` is optional and must name a new file. Its report
@@ -71,9 +88,12 @@ Maven settings or raw test output. This result does not establish the release's
 Java/MariaDB matrix. H2 fixture success is not MariaDB verification.
 
 The audit fixture explicitly supplies its own recorder and typed mapper. Its
-six behavior/metadata tests and three compilation/signature tests do not use
+ten behavior/metadata/failure-matrix tests and three compilation/signature tests do not use
 auth enablement, credential seeding or a database; the four existing auth and
-migration tests remain independent regressions. Only the seven audit types
+migration tests remain independent regressions. Four runtime-failure tests cover
+missing/blank/malformed/literal-null datasource URLs, a null provider and duplicate
+providers in an environment isolated from positive-test datasource values.
+All five suites (21 tests) are mandatory in the result gate. Only the seven audit types
 named in reference-core-03 are supported; sibling public classes are not APIs.
 
 ## Publish to GitHub Packages

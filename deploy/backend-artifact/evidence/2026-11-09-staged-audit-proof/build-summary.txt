@@ -1,0 +1,87 @@
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in io.github.oneofwolvesbilly.orca.organization.web.OrganizationCommandControllerValidationTest
+2026-11-08T02:23:43.152Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.014s)
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.598 s -- in io.github.oneofwolvesbilly.orca.organization.web.OrganizationWebApiIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in io.github.oneofwolvesbilly.orca.organization.application.InviteMemberUseCaseTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in io.github.oneofwolvesbilly.orca.organization.application.RevokeInvitationUseCaseTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in io.github.oneofwolvesbilly.orca.organization.application.CreateGroupUseCaseTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in io.github.oneofwolvesbilly.orca.organization.application.RejectInvitationUseCaseTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in io.github.oneofwolvesbilly.orca.organization.application.AcceptInvitationUseCaseTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in io.github.oneofwolvesbilly.orca.organization.infrastructure.auth.AuthRegisteredUserDirectoryAdapterTest
+2026-11-08T02:23:44.310Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.007s)
+2026-11-08T02:23:44.365Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.005s)
+2026-11-08T02:23:44.415Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.003s)
+2026-11-08T02:23:44.458Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.001s)
+2026-11-08T02:23:44.502Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.002s)
+2026-11-08T02:23:44.539Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.001s)
+2026-11-08T02:23:44.574Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.001s)
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.335 s -- in io.github.oneofwolvesbilly.orca.organization.infrastructure.persistence.JdbcGroupRepositoryAdapterTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in io.github.oneofwolvesbilly.orca.organization.domain.GroupRejectInvitationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.github.oneofwolvesbilly.orca.organization.domain.GroupCreationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.github.oneofwolvesbilly.orca.organization.domain.GroupInvitationIdTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in io.github.oneofwolvesbilly.orca.organization.domain.GroupInviteMemberTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in io.github.oneofwolvesbilly.orca.organization.domain.GroupRevokeInvitationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in io.github.oneofwolvesbilly.orca.organization.domain.GroupAcceptInvitationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s -- in io.github.oneofwolvesbilly.orca.referencecore.web.ClientDiagnosticWebIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in io.github.oneofwolvesbilly.orca.referencecore.web.OrganizationFailureTranslationTest
+2026-11-08T02:23:44.838Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.252 s -- in io.github.oneofwolvesbilly.orca.referencecore.web.StableApiErrorContractIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in io.github.oneofwolvesbilly.orca.referencecore.application.AuditRecordTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.github.oneofwolvesbilly.orca.referencecore.application.AuditRecorderTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.github.oneofwolvesbilly.orca.referencecore.application.RecordClientDiagnosticUseCaseTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in io.github.oneofwolvesbilly.orca.referencecore.application.LookupClientDiagnosticUseCaseTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in io.github.oneofwolvesbilly.orca.referencecore.application.AuditPublicContractTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in io.github.oneofwolvesbilly.orca.referencecore.application.ClientDiagnosticRecordTest
+2026-11-08T02:23:45.002Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.002s)
+2026-11-08T02:23:45.043Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.003s)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.081 s -- in io.github.oneofwolvesbilly.orca.referencecore.infrastructure.persistence.JdbcClientDiagnosticRecordRepositoryTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in io.github.oneofwolvesbilly.orca.auth.web.CurrentUserContextArgumentResolverTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in io.github.oneofwolvesbilly.orca.auth.web.CurrentUserContextInterceptorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in io.github.oneofwolvesbilly.orca.auth.web.LogoutSessionWebIntegrationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in io.github.oneofwolvesbilly.orca.auth.web.CurrentUserContextResolverTest
+2026-11-08T02:23:45.306Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.236 s -- in io.github.oneofwolvesbilly.orca.auth.web.PasswordLoginWebIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.github.oneofwolvesbilly.orca.auth.api.AuthenticatedActorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in io.github.oneofwolvesbilly.orca.auth.application.ConfirmProvisioningIdentityVerificationUseCaseTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in io.github.oneofwolvesbilly.orca.auth.application.ResolveCurrentUserContextFromSessionUseCaseTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.github.oneofwolvesbilly.orca.auth.application.LogoutSessionUseCaseTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in io.github.oneofwolvesbilly.orca.auth.application.PasswordLoginUseCaseTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in io.github.oneofwolvesbilly.orca.auth.application.EstablishCurrentUserContextUseCaseTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in io.github.oneofwolvesbilly.orca.auth.application.ProvisionRegisteredUserIdentityUseCaseTest
+2026-11-08T02:23:45.421Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.002s)
+2026-11-08T02:23:45.456Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.001s)
+2026-11-08T02:23:45.490Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.001s)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.102 s -- in io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcProvisioningVerificationRequestRepositoryTest
+2026-11-08T02:23:45.520Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.002s)
+2026-11-08T02:23:45.546Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.000s)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcAuthSystemRoleDirectoryTest
+2026-11-08T02:23:45.576Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.000s)
+2026-11-08T02:23:45.601Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.000s)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcLoginFailureAuditRecordRepositoryTest
+2026-11-08T02:23:45.638Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.004s)
+2026-11-08T02:23:45.666Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.001s)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcLoginCredentialVerifierTest
+2026-11-08T02:23:45.695Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.001s)
+2026-11-08T02:23:45.721Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.000s)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcRegisteredUserIdentityRepositoryTest
+2026-11-08T02:23:45.746Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.000s)
+2026-11-08T02:23:45.767Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.000s)
+2026-11-08T02:23:45.789Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.000s)
+2026-11-08T02:23:45.813Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.000s)
+2026-11-08T02:23:45.838Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.000s)
+2026-11-08T02:23:45.859Z  INFO 116 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema "PUBLIC", now at version v8 (execution time 00:00.000s)
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.138 s -- in io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcAuthenticatedSessionRepositoryTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in io.github.oneofwolvesbilly.orca.auth.infrastructure.spring.EmbeddedProtectedCommandStartupValidatorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.github.oneofwolvesbilly.orca.auth.domain.SubmittedPasswordTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.github.oneofwolvesbilly.orca.auth.domain.RegisteredUserIdentityTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.github.oneofwolvesbilly.orca.auth.domain.ProvisioningVerificationRequestIdTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.github.oneofwolvesbilly.orca.auth.domain.VerificationCodeTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.github.oneofwolvesbilly.orca.auth.domain.AuthenticatedSessionIdTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in io.github.oneofwolvesbilly.orca.auth.domain.AuthenticatedUserIdTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in io.github.oneofwolvesbilly.orca.auth.domain.AuthenticatedSessionTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.github.oneofwolvesbilly.orca.auth.domain.LoginFailureAuditRecordTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.github.oneofwolvesbilly.orca.auth.domain.LoginFailureReferenceIdTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in io.github.oneofwolvesbilly.orca.auth.domain.CurrentUserContextTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.github.oneofwolvesbilly.orca.auth.domain.ProvisioningVerificationRequestTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in io.github.oneofwolvesbilly.orca.auth.domain.LoginIdentifierTest
+[INFO] Tests run: 232, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

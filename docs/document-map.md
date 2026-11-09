@@ -179,3 +179,10 @@ after that behavior is explicitly specified.
 
 Future slice ids should be assigned only after the slice intake gate confirms
 the slice is traceable to a workflow gap or existing workflow protection need.
+
+## Current Staged Execution Evidence
+
+`deploy/backend-artifact/evidence/2026-11-09-staged-audit-proof/README.md` records
+the committed public audit candidate and independent Java 21/MariaDB consumer
+matrix. It is derived execution evidence, not publication or new behavior
+authority. The 2026-10-16 directory remains a historical local-runtime checkpoint.

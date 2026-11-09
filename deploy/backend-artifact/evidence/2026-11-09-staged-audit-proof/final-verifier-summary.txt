@@ -1,0 +1,2 @@
+Consumer suites passed: AuditArtifactConsumerTest=6, AuditPublicCompilationTest=3, PublishedArtifactConsumerTest=4, AuditArtifactFailureMatrixTest=4, ConsumerRuntimeFailureTest=4
+Release candidate passed isolated consumer verification against retained evidence; this does not establish publication or the runtime matrix.

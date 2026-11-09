@@ -1,0 +1,18 @@
+[
+  "docker",
+  "run",
+  "--rm",
+  "-v",
+  "${ORCA_PROOF_ROOT}:${ORCA_PROOF_ROOT}",
+  "-w",
+  "${ORCA_PROOF_ROOT}/consumer-3",
+  "maven@sha256:c3c9d3ac4ce8431a3995c0318b8d390f448e693dd4fabc16e9b68d2e1f3d7b46",
+  "mvn",
+  "-B",
+  "-ntp",
+  "-C",
+  "-Dmaven.repo.local=${ORCA_PROOF_ROOT}/missing-artifact-cache",
+  "-Dorca.version=0.0.20261109",
+  "-Dorca.repository.url=file://${ORCA_PROOF_ROOT}/candidate",
+  "test-compile"
+]

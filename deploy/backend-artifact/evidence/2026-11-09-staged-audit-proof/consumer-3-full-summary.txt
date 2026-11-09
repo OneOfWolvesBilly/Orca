@@ -1,0 +1,9 @@
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in io.github.oneofwolvesbilly.orcaconsumer.AuditArtifactFailureMatrixTest
+2026-11-09T03:47:09.899Z  INFO 93 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Schema `orca_proof` is up to date. No migration necessary.
+2026-11-09T03:47:10.704Z  INFO 93 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Schema `orca_proof` is up to date. No migration necessary.
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.255 s -- in io.github.oneofwolvesbilly.orcaconsumer.PublishedArtifactConsumerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.092 s -- in io.github.oneofwolvesbilly.orcaconsumer.AuditArtifactConsumerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.420 s -- in io.github.oneofwolvesbilly.orcaconsumer.AuditPublicCompilationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.595 s -- in io.github.oneofwolvesbilly.orcaconsumer.ConsumerRuntimeFailureTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
