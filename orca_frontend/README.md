@@ -17,7 +17,7 @@ applications do not import UI components from one another.
 
 ## Requirements
 
-- Node.js 20
+- Node.js 26
 - npm 10 or later
 
 ## Local Startup
