@@ -1,5 +1,15 @@
 # Orca
 
+## Consumer-owned Access Decision (2026-11-29)
+
+[reference-core-04](docs/specs/reference-core/04-consumer-owned-access-decision.md)
+specifies an opt-in boundary through which each embedded application supplies
+its own organization/resource permission policy. Orca retains authentication
+ownership and conditionally executes the checked operation. Existing group
+rules remain unchanged and are not imposed on consuming products. SDD
+and DDD are complete; tests, implementation and artifact proof remain pending. This
+is not a supported API in the existing staged artifact or a release claim.
+
 ## Current Staged Verification (2026-11-09)
 
 Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private

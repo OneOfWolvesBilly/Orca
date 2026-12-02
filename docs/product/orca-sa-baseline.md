@@ -636,6 +636,15 @@ Unknown / to be discovered:
 
 Status: role boundaries supported / full role management gap.
 
+Consumer direction selected on 2026-11-29: different embedded products own
+their organization structures, membership, resource associations and permission
+rules. They need not adopt Orca's existing group model. Reference-core-04 now
+specifies one opt-in consumer-owned access decision and conditional execution
+boundary. SDD and DDD are complete; TDD and implementation remain pending. It does not
+provide organization administration or a universal permission model, and does
+not establish support in any existing artifact. This selected slice is separate
+from OPS; the existing Core V1 logging and publication gates remain open.
+
 Already supported:
 
 - `IT_ADMIN` auth system role for user provisioning

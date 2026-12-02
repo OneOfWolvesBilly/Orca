@@ -1,5 +1,23 @@
 # DDD - Deployment 03 - Versioned Backend Artifact Delivery
 
+## Access Increment Design (2026-12-02; Not Implemented)
+
+Derived only from deployment-03's access increment and reference-core-04.
+The [access DDD](../reference-core/04-consumer-owned-access-decision.md)
+places two separately configured policy hosts and the full applicable AC1-AC11
+matrix in the independent consumer fixture. The verifier must require both
+hosts' reports and failure-matrix evidence, with missing/stale report negatives.
+Preserve the existing auth/audit/migration reports and fresh-repository proof.
+
+For this future candidate, the exact dependency closure adds the six access
+types to the existing ten types. Align source guard, independent compilation,
+binary/source/Javadoc inventory and version-specific compatibility API metadata;
+internal types remain forbidden. Fixture policies stay outside the production
+artifact. Older ten-type audit evidence remains valid for its original scope,
+not access proof. SDD/DDD are complete; tests, implementation, committed staged
+proof and separately authorized published retrieval remain pending. No version,
+runtime upgrade, credential action or publication is selected by this design.
+
 ## Current Staged Verification (2026-11-09)
 
 Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private

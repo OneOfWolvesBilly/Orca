@@ -2,6 +2,17 @@
 
 Status: Approved / Implemented.
 
+## Specified Access Integration (2026-11-29; Not Implemented)
+
+[reference-core-04](04-consumer-owned-access-decision.md) adds opt-in consumer
+policy enforcement. Its DENY maps to the existing 403 FORBIDDEN contract;
+policy RuntimeException or null decision maps to safe 500 INTERNAL_ERROR,
+regardless of the thrown exception's incidental type or message. Consumer
+transport validation and authentication retain their existing 400 and 401
+contracts. Callback failures retain existing mappings. No public response
+field, role detail or exception message is added. SDD and DDD are complete;
+the implemented baseline below does not yet include access-gate integration.
+
 ## Goal
 
 Provide one stable and safe error response contract for Orca HTTP APIs so API

@@ -295,7 +295,25 @@ Explicit unknowns:
 
 ---
 
+## Workflow: Consumer-owned Access Decision
+
+Status: reference-core-04 SDD / DDD complete; TDD and implementation pending.
+
+An authenticated consumer user invokes a protected operation. The host obtains
+the actor through auth-12, supplies its own AccessPolicy, and executes the
+operation through the opt-in access gate. Only ALLOW executes the operation;
+DENY, invalid inputs and policy failure never do. The consumer owns scope,
+membership, resource association and action meaning. Two synthetic hosts prove
+different rules without importing Orca organization internals. No organization
+CRUD, policy storage, audit or logging is added. Existing auth-only handlers
+retain their behavior. See
+[reference-core-04](../specs/reference-core/04-consumer-owned-access-decision.md)
+for the exact failure set and public API. Artifact proof remains pending.
+
 ## Workflow: Organization Membership
+
+The existing organization workflow retains its own group rules. It is not the
+organization model required of every embedded consumer.
 
 Status: partially supported.
 

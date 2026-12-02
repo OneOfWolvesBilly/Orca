@@ -2,6 +2,18 @@
 
 Status: Approved / Implemented.
 
+## Access Increment Design (2026-12-02; Not Implemented)
+
+Derived from the spec's reference-core-04 amendment. The
+[access DDD](04-consumer-owned-access-decision.md) places the gate and typed
+internal DENY/evaluation failures in the application support layer. The shared
+web translator adds exact root-type handlers: DENY is 403 FORBIDDEN; a null
+decision or policy RuntimeException is 500 INTERNAL_ERROR even when its cause
+resembles an auth/validation failure. Callback exceptions remain outside policy
+normalization and retain existing mappings. HTTP tests must prove root/cause
+classification and safe bodies. No new fields, logging or auth-only behavior
+are introduced. This design is complete; TDD and implementation are pending.
+
 This note is **derived from**
 `docs/specs/reference-core/01-stable-api-error-contract.md`.
 It does not introduce new behavior.
@@ -215,9 +227,10 @@ The implementation uses:
   construction
 - web integration tests that lock the stable response contract
 
-`referencecore/web` is a Java package-safe name for the `reference-core`
-support scope. It is not a domain bounded-context module and must not gain
-domain or application layers.
+`referencecore/web` is the HTTP adapter package for the `reference-core`
+support scope. This error-contract slice adds no domain or application model.
+The separately specified reference-core-04 gate has application support logic
+outside this web package; it does not create a domain bounded context.
 
 The implementation must not change auth or organization use-case decisions.
 

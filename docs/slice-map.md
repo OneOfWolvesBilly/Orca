@@ -120,9 +120,13 @@ frontend business rules.
 
 ## Reference Core
 
+`reference-core-04` has completed SDD and DDD. TDD and implementation remain
+pending; design completion does not establish runtime or artifact support.
+
 | Slice | Spec | DDD | Status |
 | --- | --- | --- | --- |
 | `reference-core-01` | [Stable API Error Contract](specs/reference-core/01-stable-api-error-contract.md) | [DDD](ddd/reference-core/01-stable-api-error-contract.md) | Done |
+| `reference-core-04` | [Consumer-owned Access Decision](specs/reference-core/04-consumer-owned-access-decision.md) | [DDD](ddd/reference-core/04-consumer-owned-access-decision.md) | SDD / DDD complete; Not implemented |
 | `reference-core-02` | [Client Diagnostics Foundation](specs/reference-core/02-client-diagnostics-foundation.md) | [DDD](ddd/reference-core/02-client-diagnostics-foundation.md) | Done |
 | `reference-core-03` | [Reusable Audit Recording Boundary](specs/reference-core/03-reusable-audit-recording-boundary.md) | [DDD](ddd/reference-core/03-reusable-audit-recording-boundary.md) | Approved / Implemented Locally / Committed Staged and Published Proof Pending |
 

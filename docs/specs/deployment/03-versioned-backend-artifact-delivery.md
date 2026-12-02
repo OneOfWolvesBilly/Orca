@@ -1,5 +1,25 @@
 # Deployment 03 - Versioned Backend Artifact Delivery
 
+## Specified Access Contract Increment (2026-11-29; Not Implemented)
+
+[reference-core-04](../reference-core/04-consumer-owned-access-decision.md)
+owns the new consumer-policy behavior. For a future candidate implementing
+that slice, add exactly AccessTarget, AccessRequest, AccessDecision,
+AccessPolicy, AccessGate and EnableOrcaAccessControl under
+`io.github.oneofwolvesbilly.orca.referencecore.api.access` to the existing
+three-auth/seven-audit type allowlist. This conditional amendment supersedes
+the ten-type-only restriction below for that candidate, not for older artifacts.
+All other restrictions remain; no package-wide allowance is granted.
+
+Require independent compilation, binary/source/Javadoc inventory, dependency
+guard negatives and both synthetic policy hosts defined by reference-core-04,
+including its applicable AC1-AC11 failure matrix and unchanged existing
+auth/audit/migration checks. DDD is complete; TDD and implementation remain pending. Existing
+staged evidence proves only the older API. A new candidate must bind its exact
+source, bytes, runtime and consumer results; publication and authenticated
+retrieval remain separately authorized. No release version or Java migration
+is selected by this SDD increment.
+
 ## Current Staged Verification (2026-11-09)
 
 Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private
