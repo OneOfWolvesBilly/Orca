@@ -297,7 +297,8 @@ Explicit unknowns:
 
 ## Workflow: Consumer-owned Access Decision
 
-Status: reference-core-04 SDD / DDD complete; TDD and implementation pending.
+Status: reference-core-04 SDD / DDD complete; pure Java GREEN verified locally;
+Spring/HTTP integration and artifact proof pending.
 
 An authenticated consumer user invokes a protected operation. The host obtains
 the actor through auth-12, supplies its own AccessPolicy, and executes the

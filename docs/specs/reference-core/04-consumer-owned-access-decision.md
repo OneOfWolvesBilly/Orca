@@ -1,6 +1,7 @@
 # Spec 04 - Consumer-owned Access Decision
 
-Status: SDD / DDD complete; TDD and implementation pending.
+Status: SDD / DDD complete; pure Java GREEN verified locally (2026-12-03);
+Spring/HTTP integration and artifact proof pending.
 
 ## Intake and Authority
 
@@ -49,7 +50,7 @@ code. The new public enforcement mechanism is defined by this spec itself.
 | authenticated actor | auth, auth-12 and auth-08/09/11/13 | three approved auth API types; existing HTTP/session behavior | implemented, fixture and staged proof exist |
 | stable HTTP failures | reference-core-01 | status/code/safe-message HTTP contract | implemented, existing web tests |
 | organization, membership, resource association and permission rule | consuming application | consumer implementation of AccessPolicy below | consumer responsibility; two synthetic implementations required for proof |
-| validation and conditional execution | reference-core, this spec | exact six types below | SDD/DDD complete; implementation pending |
+| validation and conditional execution | reference-core, this spec | exact six types below | pure values/gate verified locally; Spring enablement pending |
 | artifact and source guard | deployment-03 | exact versioned Maven dependency and approved type inventory | existing tooling implemented; new access proof pending |
 
 Consumer code may not import internal auth resolvers, organization repositories,
@@ -194,8 +195,10 @@ code-owned. There is no shared cross-product identity or database assumption.
 
 ## Acceptance and Verification Mapping
 
-Every row is required automated proof planned for the later TDD phase; no
-runtime test has been executed or waived by this SDD.
+Every row is required automated proof. The 2026-12-03 pure Java checkpoint in
+the matching DDD records 25 passing tests for AC1/AC2 and the pure portions of
+AC5/AC6/AC7/AC9. HTTP, wiring and independent artifact proof remain pending;
+no requirement is waived and the complete slice is not verified.
 
 | ID | Normative outcome / failure class | Planned verification |
 | --- | --- | --- |
@@ -259,7 +262,8 @@ gate need no change: reference-core is already an approved support scope.
 The matching [DDD note](../../ddd/reference-core/04-consumer-owned-access-decision.md)
 was completed after separate user authorization on 2026-12-02. It derives the
 existing contract without changing behavior. The matching error and delivery
-notes are aligned. TDD and implementation remain pending.
+notes are aligned. Pure Java TDD and implementation now pass locally;
+Spring/HTTP and artifact work remain pending, as recorded in the DDD checkpoint.
 
 SDD closeout (2026-11-29): the selected ACCESS/ARCH/DOC/DELIVERY portions map to
 the contracts and AC1-AC11 above. All ten failure classes have planned automated

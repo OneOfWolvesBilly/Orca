@@ -7,7 +7,8 @@ specifies an opt-in boundary through which each embedded application supplies
 its own organization/resource permission policy. Orca retains authentication
 ownership and conditionally executes the checked operation. Existing group
 rules remain unchanged and are not imposed on consuming products. SDD
-and DDD are complete; tests, implementation and artifact proof remain pending. This
+and DDD are complete; pure Java value/gate tests and implementation pass locally.
+Spring/HTTP integration and artifact proof remain pending. This
 is not a supported API in the existing staged artifact or a release claim.
 
 ## Current Staged Verification (2026-11-09)

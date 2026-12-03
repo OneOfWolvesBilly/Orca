@@ -1,6 +1,7 @@
 # DDD Derivation - 04 Consumer-owned Access Decision
 
-Status: SDD / DDD complete; TDD and implementation pending.
+Status: SDD / DDD complete; pure Java GREEN verified locally (2026-12-03);
+Spring/HTTP integration and artifact proof pending.
 
 Derived from [reference-core-04](../../specs/reference-core/04-consumer-owned-access-decision.md),
 the access amendment to [reference-core-01](../../specs/reference-core/01-stable-api-error-contract.md)
@@ -219,3 +220,86 @@ then separately authorized TDD RED and implementation. This DDD authorization
 does not grant either step or any Git operation. The eventual tests and
 implementation belong in their own joint commit. OPS and publication remain
 independent gates; no Core V1 release is claimed.
+
+## Initial Pure Java RED Checkpoint (2026-12-02)
+
+The joint SDD/DDD commit is `68a4a50`. The user subsequently authorized RED
+only. Tests are on `codex/reference-core-04-access-red`; production code and
+local main remain unchanged. TDD is in progress, not complete.
+
+- `AccessValueContractTest` specifies opaque values, required components and
+  the explicit ALLOW/DENY result set (AC2).
+- `DefaultAccessGateTest` specifies ordered synchronous execution, deny with
+  no effects, null arguments, policy failure normalization, callback failure
+  propagation, fresh evaluation, per-call inputs and differing host policies
+  (pure portions of AC1/AC2/AC5/AC6/AC7/AC9).
+- These tests use plain JUnit, without Spring, persistence or production stubs.
+  Host-policy examples are not the independent consumer fixture proof.
+
+Using installed Amazon Corretto 21 and Maven 3.10.2, before adding the tests:
+
+```sh
+mvn -o -f orca_backend/pom.xml -Dtest=AuditRecordTest test
+```
+
+Baseline: exit 0; 6 tests passed. With the new tests:
+
+```sh
+mvn -o -f orca_backend/pom.xml -Dtest=AccessValueContractTest,DefaultAccessGateTest test
+```
+
+RED: exit 1 at test compilation because the specified access values, policy,
+gate and internal failures do not exist yet. No new JUnit assertions executed;
+this is compilation RED, not runtime failure evidence. Local logs are under
+`orca_backend/target/access-red-20261202/` (baseline.log and red.log).
+
+Next: separately authorized pure Java GREEN. Spring wiring, HTTP failure-set,
+independent fixture, artifact boundary and regression proofs remain pending
+at their prescribed layers. No implementation, commit, delivery, push or
+publication is authorized by this RED checkpoint.
+
+## Pure Java GREEN Checkpoint (2026-12-03)
+
+The user authorized the next pure Java GREEN step. Five public value/port
+types, DefaultAccessGate and its two internal failures now implement the
+existing tests without changing their expectations. EnableOrcaAccessControl,
+Spring composition, HTTP translation and consumer/artifact work remain pending.
+
+The gate retains only the host policy, validates arguments before evaluation,
+and invokes the operation outside the policy exception boundary. Internal
+failure messages contain no request or policy detail; policy causes are not
+retained. No framework, organization repository, storage, cache or logging
+dependency was added.
+
+With installed Amazon Corretto 21 (no runtime or dependency upgrade):
+
+```sh
+mvn -o -f orca_backend/pom.xml -Dtest=AccessValueContractTest,DefaultAccessGateTest test
+mvn -o test
+```
+
+- Focused GREEN: exit 0, 25 tests, no failures/errors/skips (13 value, 12 gate).
+- Reactor regression: exit 0, 257 backend tests and 15 existing consumer
+  fixture tests, no failures/errors/skips. This includes the new 25 tests.
+- Local logs: `orca_backend/target/access-green-focused.log` and
+  `orca_backend/target/access-green-reactor.log`. These are local source proofs,
+  not standalone artifact, MariaDB release or published-version evidence.
+- AC1/AC2 have pure proof; AC5/AC6/AC7/AC9 have only their pure portions.
+  AC3/AC4/AC8/AC10 and full HTTP/independent-host AC5-AC9 remain pending.
+  AC11 has reactor proof; standalone artifact regression remains pending.
+
+README, product maps, slice map and owner SDD/DDD reflect partial implementation.
+Document-map needs no change because no new document category was introduced.
+Reference-core-01 and deployment-03 amendments remain pending at their own
+integration layers; their behavior and evidence claims have not changed.
+The ignored private handoff records the same progress and retained dispositions.
+
+Next required layer: Spring/HTTP integration RED after authorization, followed
+by its GREEN and independent consumer/artifact proof. The slice is not Done.
+At this verification checkpoint no commit, delivery, push, tag or publication
+had occurred; local main remains
+`68a4a50`, with work on `codex/reference-core-04-access-red`.
+
+The user subsequently authorized committing this verified pure Java increment
+with its tests and aligned documentation. This is an intermediate slice commit;
+it does not close integration or authorize local-main delivery or remote writes.

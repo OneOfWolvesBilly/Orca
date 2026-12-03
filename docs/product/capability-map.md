@@ -332,8 +332,9 @@ Development status: implemented baselines / specified and planned gaps.
 
 ### Selected Slice: Consumer-owned Access Decision
 
-`reference-core-04` has completed SDD and DDD; TDD, implementation and artifact
-proof remain pending. Its single outcome is conditional execution of a
+`reference-core-04` has completed SDD and DDD; pure Java value/gate GREEN passes
+locally. Spring/HTTP integration and artifact proof remain pending.
+Its single outcome is conditional execution of a
 protected consumer operation using that host's policy. Auth owns actor
 identity; each consumer owns organization membership, resource association
 and action rules. No shared group model, policy store or role builder is
