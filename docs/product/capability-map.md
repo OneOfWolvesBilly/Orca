@@ -513,6 +513,10 @@ Sequencing notes:
 
 ### Capability Group: Frontend Reference Shell
 
+[frontend-05](../specs/frontend/05-consumer-replaceable-react-login-error-presentation.md)
+adds optional React login error content, rendering and placement to the
+public package contract. SDD and DDD complete. Implementation pending.
+
 Related workflow:
 
 - Frontend Reference Shell

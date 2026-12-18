@@ -142,6 +142,7 @@ domain or application behavior.
 | `frontend-02` | [Client Failure Observability](specs/frontend/02-client-failure-observability.md) | [DDD](ddd/frontend/02-client-failure-observability.md) | React Done / Vue and Angular Planned |
 | `frontend-03` | [React Consumer Login Composition and Branding](specs/frontend/03-react-consumer-login-composition-and-branding.md) | [DDD](ddd/frontend/03-react-consumer-login-composition-and-branding.md) | Done |
 | `frontend-04` | [React Fixture Protected Session Lifecycle](specs/frontend/04-react-fixture-protected-session-lifecycle.md) | [DDD](ddd/frontend/04-react-fixture-protected-session-lifecycle.md) | Done |
+| `frontend-05` | [Consumer-replaceable React login error presentation](specs/frontend/05-consumer-replaceable-react-login-error-presentation.md) | [DDD](ddd/frontend/05-consumer-replaceable-react-login-error-presentation.md) | SDD and DDD complete, implementation pending |
 
 ## Deployment
 
