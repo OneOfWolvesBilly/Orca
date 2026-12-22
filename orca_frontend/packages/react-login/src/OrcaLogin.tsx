@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { submitLogin, type LoginRequest, type LoginResult } from "./internal/api/login";
+import { useLayoutEffect, useRef, useState } from "react";
+import { submitLogin, type LoginRequest } from "./internal/api/login";
 import LoginForm from "./internal/components/LoginForm";
-import LoginResultView from "./internal/components/LoginResultView";
+import { resolveLoginError, type OrcaLoginErrorOptions } from "./internal/errors/loginError";
+import LoginResultView, { type VisibleResult } from "./internal/components/LoginResultView";
 import "./styles.css";
 
 export type OrcaLoginBranding = {
@@ -27,24 +28,31 @@ export type OrcaLoginSession = Readonly<{
 
 export type OrcaLoginProps = {
   branding: OrcaLoginBranding;
+  errorPresentation?: OrcaLoginErrorOptions;
   onSessionEstablished?: (session: OrcaLoginSession) => void;
 };
 
-export function OrcaLogin({ branding, onSessionEstablished }: OrcaLoginProps) {
-  const [result, setResult] = useState<LoginResult | null>(null);
+export function OrcaLogin({ branding, errorPresentation, onSessionEstablished }: OrcaLoginProps) {
+  const [result, setResult] = useState<VisibleResult | null>(null);
+  const generation = useRef(0);
+  useLayoutEffect(() => () => { generation.current++; }, []);
   const customerLogo = validCustomerLogo(branding.customerLogo);
 
   async function handleLogin(request: LoginRequest) {
+    const attempt = ++generation.current;
     setResult(null);
     const nextResult = await submitLogin(
       request,
       onSessionEstablished !== undefined,
     );
+    if (generation.current !== attempt) return;
     if (nextResult.kind === "session-established") {
       onSessionEstablished?.(nextResult.session);
       return;
     }
-    setResult(nextResult);
+    setResult(nextResult.kind === "success"
+      ? nextResult
+      : { kind: "error", attempt, view: resolveLoginError(nextResult, errorPresentation) });
   }
 
   return (
@@ -72,7 +80,7 @@ export function OrcaLogin({ branding, onSessionEstablished }: OrcaLoginProps) {
         </header>
 
         <LoginForm onSubmit={handleLogin} />
-        <LoginResultView result={result} />
+        <LoginResultView result={result} options={errorPresentation} />
 
         <p className="orca-login-privacy-note">
           Passwords and session values are never displayed by this interface.

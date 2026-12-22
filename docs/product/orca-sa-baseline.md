@@ -73,7 +73,7 @@ be defined in their own project baselines.
 Frontend work is part of the showcase only where an authoritative frontend
 delivery slice exists. The current implemented frontend baseline includes the
 React login result shell, client failure observability, reusable consumer login
-composition and branding, and the product-neutral React fixture protected
+composition and branding, replaceable login errors, and the product-neutral React fixture protected
 session lifecycle. Vue and Angular ports remain planned unless their
 implementation slices are completed.
 
@@ -432,7 +432,8 @@ Already supported:
 - React frontend login result shell
 - stable login result and error presentation in the React reference
 - React client failure observability and safe diagnostic reference presentation
-- reusable React login package with bounded consumer branding
+- reusable React login package with bounded consumer branding and optional
+  consumer-defined error copy, rendering and placement
 - product-neutral React fixture protected session lifecycle using the existing
   login, expiry, protected-command, and logout boundaries
 
@@ -755,6 +756,7 @@ Current support:
   by the protected-session fixture lifecycle
 - `frontend-04` provides the memory-only product-neutral React fixture
   protected session lifecycle
+- `frontend-05` provides replaceable React login errors through the package root
 - Vue and Angular ports remain planned
 
 Planned / gap:

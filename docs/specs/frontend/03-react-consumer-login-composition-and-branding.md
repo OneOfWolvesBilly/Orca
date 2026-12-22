@@ -154,7 +154,13 @@ import {
 } from "@oneofwolvesbilly/orca-react-login";
 ```
 
-Supported package-root exports:
+[frontend-05](05-consumer-replaceable-react-login-error-presentation.md)
+extends the package root with optional `errorPresentation` on `OrcaLogin`
+and its public error types. Only that separate contract allows replacement
+of login error copy, rendering and location. Branding cannot override errors
+or remove attribution.
+
+Root exports introduced by frontend-03:
 
 - `OrcaLogin`
 - `OrcaLoginBranding`

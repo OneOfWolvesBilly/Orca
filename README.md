@@ -100,7 +100,8 @@ Already supported by authoritative slices:
 * stable API error contract for backend HTTP APIs
 * safe client diagnostic ingestion and protected lookup
 * reusable product-neutral audit recording boundary
-* reusable React login composition with bounded consumer branding
+* reusable React login composition with bounded consumer branding and
+  [replaceable login errors](docs/specs/frontend/05-consumer-replaceable-react-login-error-presentation.md)
 * React frontend login, client failure observability, and product-neutral
   protected session lifecycle reference
 * local Docker Compose and MariaDB login runtime support

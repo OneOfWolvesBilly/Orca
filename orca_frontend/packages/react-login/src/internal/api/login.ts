@@ -18,7 +18,7 @@ export type LoginRequest = {
 export type LoginResult =
   | { kind: "success" }
   | { kind: "session-established"; session: { expiresAt: string } }
-  | { kind: "stable-error"; presentation: ErrorPresentation }
+  | { kind: "stable-error"; rejected: boolean; presentation: ErrorPresentation }
   | { kind: "generic-error"; presentation: ErrorPresentation };
 
 export async function submitLogin(
@@ -62,8 +62,9 @@ export async function submitLogin(
     return clientFailure("MALFORMED_RESPONSE", response.status);
   }
 
+  const rejected = error.status === 401 && error.code === "LOGIN_REJECTED";
   const loginReference =
-    error.code === "LOGIN_REJECTED" && error.loginFailureReferenceId
+    rejected && error.loginFailureReferenceId
       ? {
           label: "Login failure reference",
           value: error.loginFailureReferenceId,
@@ -72,6 +73,7 @@ export async function submitLogin(
 
   return {
     kind: "stable-error",
+    rejected,
     presentation: {
       code: error.code,
       message: error.message,

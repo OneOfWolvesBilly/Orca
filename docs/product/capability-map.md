@@ -513,10 +513,6 @@ Sequencing notes:
 
 ### Capability Group: Frontend Reference Shell
 
-[frontend-05](../specs/frontend/05-consumer-replaceable-react-login-error-presentation.md)
-adds optional React login error content, rendering and placement to the
-public package contract. SDD and DDD complete. Implementation pending.
-
 Related workflow:
 
 - Frontend Reference Shell
@@ -527,6 +523,7 @@ Existing slices:
 - `frontend-02` React client failure observability
 - `frontend-03` React consumer login composition and branding
 - `frontend-04` React fixture protected session lifecycle
+- [`frontend-05`](../specs/frontend/05-consumer-replaceable-react-login-error-presentation.md) consumer-replaceable React login errors
 - `reference-core-02` client diagnostics foundation
 - `auth-12` embedded protected actor-context integration
 - `auth-13` client session expiry coordination
@@ -542,6 +539,8 @@ Existing capabilities:
 - optional `clientFailureReferenceId` presentation after persistence
 - supported React package-root login composition
 - bounded consumer branding with mandatory Orca attribution
+- optional login error copy, renderer and placement with safe fallback
+  and unchanged classification and diagnostic rules
 - memory-only product-neutral protected fixture session lifecycle
 - explicit protected fixture command and logout presentation
 

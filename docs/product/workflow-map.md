@@ -722,10 +722,6 @@ Explicit unknowns:
 
 ## Workflow: Frontend Reference Shell
 
-[frontend-05](../specs/frontend/05-consumer-replaceable-react-login-error-presentation.md)
-adds optional React login error content, rendering and placement to the
-public package contract. SDD and DDD complete. Implementation pending.
-
 Status: React reference implemented / Vue and Angular ports planned.
 
 Primary actor:
@@ -758,7 +754,10 @@ Main success flow:
    result.
 5. Login rejection displays the opaque `loginFailureReferenceId`.
 6. A React consumer may reuse the login behavior through the supported public
-   package with bounded branding.
+   package with bounded branding. On failure, Orca resolves safe copy
+   after classification and presents one alert inline or at the consumer's
+   target. Consumers may replace the copy and renderer independently.
+   The code, eligible reference and attribution remain visible.
 7. The product-neutral React fixture may coordinate a memory-only protected
    session presentation from the auth-owned expiry value, invoke the fixture
    command, and use the existing logout behavior.
@@ -771,6 +770,7 @@ Currently supported slices:
 - `frontend-02` React client failure observability
 - `frontend-03` React consumer login composition and branding
 - `frontend-04` React fixture protected session lifecycle
+- [`frontend-05`](../specs/frontend/05-consumer-replaceable-react-login-error-presentation.md) consumer-replaceable React login errors
 - `reference-core-02` client diagnostics foundation
 - `auth-12` embedded protected actor-context integration
 - `auth-13` client session expiry coordination

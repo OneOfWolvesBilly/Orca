@@ -1,11 +1,11 @@
 # Frontend 05 - Consumer-replaceable React login error presentation
 
-Status: SDD complete. DDD requires separate authorization. Not implemented.
+Status: Approved / Implemented.
 
 ## Scope and outcome
 
 On 2026-12-18 the user selected ORCA-ERROR-PRESENTATION-01 ahead of the
-unfinished reference-core-04 integration and authorized SDD only. Baseline
+unfinished reference-core-04 integration. Baseline
 5a1d04a excludes the separate uncommitted password controls.
 
 Frontend Reference Shell / Error and Exception Handling. A React developer
@@ -33,14 +33,15 @@ not establish conformance to this slice.
 ## Public contract
 
 Only the root of `@oneofwolvesbilly/orca-react-login` is supported.
-`OrcaLogin` accepts optional error presentation settings independent of
-branding and session coordination. The root must expose the supported types
-for the following inputs and renderer data. Existing uses remain valid.
+`OrcaLoginProps.errorPresentation?: OrcaLoginErrorOptions` is independent of
+branding and session coordination. The root also exports the types
+`OrcaLoginErrorKey`, `OrcaLoginErrorContent` and `OrcaLoginErrorView`.
+Existing uses remain valid.
 No internal component, catalog, parser, adapter or CSS import is required.
 
-- A consumer may provide text overrides keyed by messageKey, a synchronous
-  content source taking only that key, a replacement renderer, and a single
-  host-owned mount target. Each option works independently.
+- The independent options are `overrides` keyed by messageKey, synchronous
+  `source(key)`, synchronous `render(view)` returning a React element or
+  null, and a host-owned `target` (HTMLElement or null).
 - The renderer receives a read-only snapshot of the visible code, messageKey,
   resolved title and ordered text paragraphs, and at most one support
   reference with its original label and opaque value. It receives no raw
@@ -125,15 +126,23 @@ claims of runtime detection of hidden DOM or later event-handler failures.
   effective entry per key is supported. Multiple matching sources follow
   the precedence above. A late value cannot replace current content.
 - Presentation failure, rerender or remount must never trigger login,
-  logout, diagnostic submission, retries or logging of raw errors.
-  Never expose credentials, identifiers from the form, cookies, response
-  bodies, exception details, audit causes or protected identity data.
+  logout, diagnostic submission or retries. Orca must not log raw errors
+  or forward presentation exceptions to diagnostics. Neither the public
+  view nor Orca's output may expose credentials, form identifiers, cookies,
+  response bodies, exception details, audit causes or protected identity data.
+- Orca handles a throwing source or renderer callback locally and provides
+  fallback UI for descendant render failures. React and the consumer own
+  reporting by the host root (including React 19 `onCaughtError`) and
+  consumer logging. Orca must not replace root handlers or intercept the
+  console. Host reporting does not relax Orca's data or fallback rules.
 - Keep “Powered by Orca” and “© 2026 Chen Chih-hao” visible outside the
   replacement region with the exact frontend-03 link and security attributes.
 
 ## Acceptance criteria and verification mapping
 
-All proofs below are required later. None is claimed by SDD.
+Run `npm test -- src/frontend05` from `orca_frontend/react` for
+`ErrorPresentation.test.tsx` and `UnmappedError.test.js`. Browser and
+integration checks below complement these public contract tests.
 
 | ID | Observable acceptance criterion | Verification |
 | --- | --- | --- |
@@ -143,8 +152,31 @@ All proofs below are required later. None is claimed by SDD.
 | A4 | Two independent React hosts replace the region with different assets, copy, layouts and positions, one outside the card | Build both local consumers through root imports only, reject deep imports and copied adapters, verify default and custom renderers with and without target |
 | A5 | Custom styling is independent, the alert remains readable and attribution intact | Browser computed-style checks with colliding classes inside/outside card, break images, verify text, alt, keyboard retry, screen-reader announcement and footer link |
 | A6 | Renderer or target failure leaves one usable error and retry recovers | Component and browser fault injection for invalid, empty and throwing output, descendant throw, detached/shared targets, retry, success, unmount, stale results and concurrent instances |
-| A7 | No reclassification, leaked data or extra side effects | Mock request counts and payloads for every failure path, both reference labels, missing/invalid references, diagnostic failure, cleanup, rerender and fallback |
+| A7 | No reclassification, leaked data, raw Orca logs or extra side effects | Assert request counts and payloads, both reference labels, missing/invalid references, diagnostic failure, cleanup, rerender and fallback. Spy on console for callback failures and compare host reporting as described below. |
 | A8 | Existing login and session behavior stays compatible | Run React app and fixture tests/builds, branding, password lifecycle on the integrated baseline, expiry, protected command, logout and race regressions |
+
+### Regression evidence and reproduction
+
+- **A4–A6** Build two React hosts using only the package root. Use different
+  images, copy and layouts, one inline and one with a dedicated external
+  target. With VoiceOver active in the foreground, submit dummy credentials
+  with Enter against a mocked 401 LOGIN_REJECTED. Without navigating to
+  the alert, listen for the host copy, retry text and code. Both alerts
+  were announced in the in-app browser. The inline logo was read twice.
+  Chrome checks covered styles, placement, fallback and keyboard retry.
+- **A7** In both production builds, throw a synthetic error directly from
+  the callback, then separately return a component that throws during
+  render. Expect one fallback alert, one login request and no diagnostic.
+  Compare a default React 19 root with a root whose `onCaughtError` only
+  records calls in memory. Only the descendant reaches that handler, once.
+  Only the default root printed that exception. Neither callback failure
+  nor fallback creates an Orca log.
+- **A8** Run `npm test` and `npm run build` in `orca_frontend/react` and
+  `minimal_consumer_fixture/react`. The app passed 142 tests (74 for this
+  slice) and the fixture passed 17. An isolated compatibility copy passed
+  144 tests and built with the separate password controls. Its submit
+  handler retained both the resolved error view and the password lifecycle
+  return value. This check did not integrate the two branches.
 
 ## Non-goals
 
@@ -168,8 +200,8 @@ For React login errors only, this specification takes precedence over:
 [frontend-04](04-react-fixture-protected-session-lifecycle.md) is a regression
 dependency only. Fixed lifecycle messages, header branding, session handling,
 auth and reference-core contracts are not superseded. Existing password
-work is independent. At their authorized stages align affected frontend
-DDD notes, workflow/capability maps and slice index. No new support scope.
+work is independent. The frontend-01–03 derivations, frontend-05 derivation,
+workflow and capability maps, baseline, README and slice index reflect this scope. No new support scope.
 
 SDD closeout: A1–A8 cover the selected presentation outcome. DOC is limited
 to the supersession above, ARCH to the root boundary and DELIVERY to A4 local

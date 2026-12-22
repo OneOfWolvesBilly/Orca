@@ -2,6 +2,12 @@
 
 Status: Approved / React reference implemented / Vue and Angular ports planned.
 
+For React login errors, the safe message below is the default copy.
+[frontend-05](../../specs/frontend/05-consumer-replaceable-react-login-error-presentation.md)
+allows consumers to replace the copy, rendering and location after
+classification. Parsing, stable codes, diagnostic eligibility and reference
+selection remain unchanged.
+
 This note is **derived from**
 `docs/specs/frontend/01-login-result-shell.md`.
 It does not introduce new behavior.

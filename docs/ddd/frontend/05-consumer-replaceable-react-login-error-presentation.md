@@ -1,10 +1,9 @@
 # DDD derivation — Frontend 05: Consumer-replaceable React login error presentation
 
-Status: DDD complete. TDD has not started.
+Status: Approved / Implemented.
 
 Derived solely for [frontend-05](../../specs/frontend/05-consumer-replaceable-react-login-error-presentation.md).
-The approved SDD governs behavior. Names below describe the proposed React
-design. This note adds no backend contract or persistence model.
+The approved SDD governs behavior. This note adds no backend contract or persistence model.
 
 ## Ownership and dependency direction
 
@@ -117,16 +116,24 @@ target changes and release claims and observers on replacement, clearance
 or unmount. Render only one destination at a time. Remove only owned nodes.
 
 Keep render failure state with the attempt, above the movable region.
-Invoke custom rendering inside a child of an error boundary. Invalid or
-directly empty output selects the default. A callback or descendant render
-exception selects the same fallback outside the failing subtree. Latch
-that decision for the attempt, including across target moves. Reset for a
-new attempt. Do not retry through an effect or dispatch a login command.
+The keyed ErrorRegion prepares the consumer element once in a guarded
+layout effect, outside React's render recovery loop. A throwing callback,
+invalid element or directly empty output selects the default. RenderBoundary
+wraps the returned subtree and latches descendant failures above the portal.
+Both paths reuse the resolved view without invoking the callback again
+on a target move. A new attempt resets the latch.
+
+Orca catches source and renderer callback exceptions without logging them
+or sending diagnostics. RenderBoundary selects the default UI while React
+reports caught descendant errors through the consumer's root. React 19 may
+print the exception by default. The package neither configures the host's
+`onCaughtError` nor changes console methods.
+
 The consumer remains responsible for visibility, accurate text, accessible
 images and event handlers inside its components. Orca cannot inspect an
 arbitrary component's eventual DOM from its returned element.
 
-## Verification placement for later TDD
+## Verification placement
 
 | SDD | Layer and proof |
 | --- | --- |
@@ -136,9 +143,8 @@ arbitrary component's eventual DOM from its returned element.
 | A4 | Two independent local consumer builds and import guards, root type consumption, both renderers inline and outside the card |
 | A5 | Browser computed styles, colliding classes, failed images, keyboard retry, screen-reader announcement and exact attribution link and copyright |
 | A6 | React boundary and browser tests for empty output, throws, fallback latch, target removal, competing instances, retry, stale completion and unmount |
-| A7 | Adapter and public component request spies for diagnostic counts, cleanup, reference eligibility, sentinel exclusions and rerenders |
+| A7 | Request spies for diagnostic counts, cleanup and rerenders, reference and sentinel assertions, console spies for callbacks and the SDD host-root comparison for descendant errors |
 | A8 | Reference app and fixture tests/builds, branding, integrated password baseline, expiry, protected command, logout and race regressions |
 
-These are planned proofs only. The next development layer is separately
-authorized TDD RED. No Slice B provider, backend change or release step
-is required by this design.
+The SDD records the regression evidence. No Slice B provider, backend
+change or release step is required by this design.

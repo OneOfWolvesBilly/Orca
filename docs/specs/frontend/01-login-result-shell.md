@@ -2,6 +2,12 @@
 
 Status: Approved / React reference implemented / Vue and Angular ports planned.
 
+For React login errors, the safe message below is the default copy.
+[frontend-05](05-consumer-replaceable-react-login-error-presentation.md)
+allows consumers to replace the copy, rendering and location after
+classification. Parsing, stable codes, diagnostic eligibility and reference
+selection remain unchanged.
+
 ## Goal
 
 Provide the first frontend delivery slice for Orca: a browser-operated login
@@ -278,7 +284,7 @@ Other unsuccessful API responses use the stable API error contract from
 - A successful login result MUST NOT expose user, personnel, role,
   organization, profile, session id, or session cookie details.
 - A rejected login response MUST display the stable `LOGIN_REJECTED` code.
-- A rejected login response MUST display the safe backend message.
+- A rejected login response MUST display the safe backend message by default.
 - A rejected login response MUST display the opaque
   `loginFailureReferenceId`.
 - The frontend MUST NOT display `loginFailureReferenceId` for non-login error

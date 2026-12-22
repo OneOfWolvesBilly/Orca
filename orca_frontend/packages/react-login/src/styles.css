@@ -83,15 +83,15 @@
 .orca-login-card .login-form button { min-height: 3.4rem; border: 0; border-radius: 0.7rem; color: #fff; background: #183c33; font-weight: 700; cursor: pointer; }
 .orca-login-card .login-form button:disabled { cursor: wait; opacity: 0.68; }
 
-.orca-login-card .result { margin-top: 1.5rem; padding: 1.1rem 1.2rem; border: 1px solid; border-radius: 0.75rem; }
-.orca-login-card .result.success { border-color: #a9c7b9; background: #e7f2ec; }
-.orca-login-card .result.error { border-color: #dfb49e; background: #fbede5; }
-.orca-login-card .result-label { margin: 0 0 0.4rem; color: #7b4935; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.orca-login-card .result h2, .orca-login-card .result p { margin: 0; }
-.orca-login-card .result h2 { color: #24352e; font-size: 1rem; }
-.orca-login-card .result h2 + p { margin-top: 0.45rem; color: #56635d; line-height: 1.5; }
-.orca-login-card .reference { display: flex; flex-wrap: wrap; gap: 0.45rem 0.8rem; align-items: center; margin-top: 0.85rem !important; padding-top: 0.85rem; border-top: 1px solid rgba(123, 73, 53, 0.18); }
-.orca-login-card .reference span, .orca-login-card .reference code { color: #785a4d; font-size: 0.78rem; }
+.orca-login-result { margin-top: 1.5rem; padding: 1.1rem 1.2rem; border: 1px solid; border-radius: 0.75rem; }
+.orca-login-result.success { border-color: #a9c7b9; background: #e7f2ec; }
+.orca-login-result.error { border-color: #dfb49e; background: #fbede5; }
+.orca-login-result > .result-label { margin: 0 0 0.4rem; color: #7b4935; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.orca-login-result h2, .orca-login-result p { margin: 0; }
+.orca-login-result h2 { color: #24352e; font-size: 1rem; }
+.orca-login-result h2 + p { margin-top: 0.45rem; color: #56635d; line-height: 1.5; }
+.orca-login-result > .reference { display: flex; flex-wrap: wrap; gap: 0.45rem 0.8rem; align-items: center; margin-top: 0.85rem !important; padding-top: 0.85rem; border-top: 1px solid rgba(123, 73, 53, 0.18); }
+.orca-login-result > .reference span, .orca-login-result > .reference code { color: #785a4d; font-size: 0.78rem; }
 
 .orca-login-privacy-note { margin: 1.4rem 0 0; color: #7b8580; font-size: 0.76rem; line-height: 1.5; text-align: center; }
 .orca-login-footer { display: grid; gap: 0.35rem; justify-items: center; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(23, 60, 51, 0.1); color: #66726c; font-size: 0.75rem; }

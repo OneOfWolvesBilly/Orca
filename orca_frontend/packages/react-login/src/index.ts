@@ -1,3 +1,9 @@
+export type {
+  OrcaLoginErrorKey,
+  OrcaLoginErrorContent,
+  OrcaLoginErrorView,
+  OrcaLoginErrorOptions,
+} from "./internal/errors/loginError";
 export {
   OrcaLogin,
   OrcaLoginBranding,

@@ -2,6 +2,12 @@
 
 Status: Approved / React reference implemented / Vue and Angular ports planned.
 
+For React login errors, the safe message below is the default copy.
+[frontend-05](05-consumer-replaceable-react-login-error-presentation.md)
+allows consumers to replace the copy, rendering and location after
+classification. Parsing, stable codes, diagnostic eligibility and reference
+selection remain unchanged.
+
 ## Goal
 
 Make client-observed password-login failures supportable without exposing raw
@@ -153,7 +159,7 @@ include the raw response body.
 
 A valid unsuccessful stable API error is not a client runtime failure.
 
-- `LOGIN_REJECTED` continues to display its safe backend message and
+- `LOGIN_REJECTED` by default displays its safe backend message and
   auth-owned `loginFailureReferenceId`.
 - Other valid stable API errors continue to display their stable code and safe
   message.
