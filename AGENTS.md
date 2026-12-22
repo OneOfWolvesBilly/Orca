@@ -205,6 +205,41 @@ If a hypothesis is unavoidable, print:
 
 Unless the user explicitly authorizes a later phase, stop at the allowed phase.
 
+## Slice session naming
+
+- Keep one behavior slice per session. Start a new session for the next
+  slice, even when both belong to the same feature. Never rename a completed
+  slice's session to track a different slice.
+- As soon as the formal spec ID is confirmed through intake, or immediately
+  when resuming a slice with a confirmed ID, automatically rename the current
+  Codex session to `<spec ID>｜Slice <label>｜Orca <feature title>`.
+  Use the agreed label and a concise Traditional Chinese title. Example:
+  `frontend-05｜Slice A｜Orca React 登入錯誤呈現客製化`.
+- If the slice has no agreed letter label, use `<spec ID>｜Orca <feature title>`.
+  Do not invent another numbering scheme or assign a draft the ID of its
+  predecessor. A title change grants no workflow or scope approval.
+- Verify the returned title. If renaming is unavailable or fails, report
+  the intended title and the failure. Leave other sessions unchanged.
+
+## TDD RED coverage gate
+
+- Before declaring RED complete, map each acceptance criterion, invariant,
+  and error case in the approved spec to the test and specific assertion
+  that would detect its violation. Check each obligation separately, even
+  when several share one scenario or verification row.
+- Assert required call counts, ordering, retry limits, and side effects
+  directly, including forbidden calls. For example, seeing fallback content
+  does not prove a failed renderer was called only once for that attempt.
+- Where automation is not applicable, record reproducible manual steps and
+  the expected observation, or the explicit verification exception allowed
+  by the done definition. Identify any proof deferred to a later layer.
+- Run the relevant tests and report the counts and expected failure causes.
+  Distinguish missing public contracts that prevent execution from failed
+  assertions. Passing baseline tests do not prove new behavior.
+- Do not enter GREEN with unmapped obligations or unexplained failures.
+  If a gap surfaces during GREEN, return to RED for that obligation before
+  changing the implementation. This check grants no phase authorization.
+
 ## Slice commit cadence
 Follow the commit pattern established by organization-01 through organization-06 unless the user explicitly asks for a different cadence.
 
