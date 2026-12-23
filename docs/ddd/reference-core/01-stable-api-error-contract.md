@@ -2,7 +2,7 @@
 
 Status: Approved / Implemented.
 
-## Access Increment Design (2026-12-02; Not Implemented)
+## Access Increment (verified locally 2026-12-22)
 
 Derived from the spec's reference-core-04 amendment. The
 [access DDD](04-consumer-owned-access-decision.md) places the gate and typed
@@ -12,7 +12,7 @@ decision or policy RuntimeException is 500 INTERNAL_ERROR even when its cause
 resembles an auth/validation failure. Callback exceptions remain outside policy
 normalization and retain existing mappings. HTTP tests must prove root/cause
 classification and safe bodies. No new fields, logging or auth-only behavior
-are introduced. This design is complete; TDD and implementation are pending.
+are introduced. AccessHttpTest verifies the local integration.
 
 This note is **derived from**
 `docs/specs/reference-core/01-stable-api-error-contract.md`.

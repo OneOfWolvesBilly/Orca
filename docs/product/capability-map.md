@@ -333,13 +333,14 @@ Development status: implemented baselines / specified and planned gaps.
 ### Selected Slice: Consumer-owned Access Decision
 
 `reference-core-04` has completed SDD and DDD; pure Java value/gate GREEN passes
-locally. Spring/HTTP integration and artifact proof remain pending.
+locally. Spring/HTTP and standalone development-artifact tests pass locally.
+Committed staged and published access proof remain pending.
 Its single outcome is conditional execution of a
 protected consumer operation using that host's policy. Auth owns actor
 identity; each consumer owns organization membership, resource association
 and action rules. No shared group model, policy store or role builder is
 introduced. The exact new access API and independent consumer proof are
-specified, not yet supported by the artifact. Existing organization and
+verified against the local development assembly only. Existing organization and
 auth-only behavior remain unchanged. This work does not close OPS or the
 publication gates.
 

@@ -6,6 +6,8 @@ import io.github.oneofwolvesbilly.orca.organization.application.OrganizationAppl
 import io.github.oneofwolvesbilly.orca.referencecore.application.ClientDiagnosticForbiddenException;
 import io.github.oneofwolvesbilly.orca.referencecore.application.ClientDiagnosticNotFoundException;
 import io.github.oneofwolvesbilly.orca.referencecore.application.ClientDiagnosticValidationException;
+import io.github.oneofwolvesbilly.orca.referencecore.application.access.AccessDeniedFailure;
+import io.github.oneofwolvesbilly.orca.referencecore.application.access.AccessEvaluationFailure;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -33,6 +35,16 @@ final class GlobalApiExceptionHandler extends ResponseEntityExceptionHandler {
                 : ex.loginFailureReferenceId().value();
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(ApiErrorResponse.loginRejected(referenceId));
+    }
+
+    @ExceptionHandler(AccessDeniedFailure.class)
+    ResponseEntity<ApiErrorResponse> accessDenied() {
+        return error(HttpStatus.FORBIDDEN, "FORBIDDEN", "Operation is forbidden");
+    }
+
+    @ExceptionHandler(AccessEvaluationFailure.class)
+    ResponseEntity<ApiErrorResponse> accessEvaluationFailed() {
+        return error(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_ERROR", "An unexpected server error occurred");
     }
 
     @ExceptionHandler(ClientDiagnosticForbiddenException.class)

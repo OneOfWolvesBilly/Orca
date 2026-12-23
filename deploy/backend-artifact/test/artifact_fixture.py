@@ -7,6 +7,13 @@ import zipfile
 GROUP = "io.github.oneofwolvesbilly"
 PREFIX = GROUP + ".orca.referencecore.application."
 API = [PREFIX + name for name in ("AuditActorId", "AuditEventType", "AuditOutcome", "AuditMetadataEntry", "AuditMetadata", "AuditRecord", "AuditRecorder")]
+ACCESS_PREFIX = GROUP + ".orca.referencecore.api.access."
+ACCESS = [ACCESS_PREFIX + name for name in ("AccessTarget", "AccessRequest", "AccessDecision",
+                                            "AccessPolicy", "AccessGate", "EnableOrcaAccessControl")]
+AUTH = [GROUP + ".orca.auth.api." + name for name in ("AuthenticatedActor", "EnableOrcaEmbeddedAuth",
+                                                     "OrcaProtectedCommand")]
+ACCESS_SUITES = {"AccessHostATest": 3, "AccessHostBTest": 3,
+                 "AccessFailureMatrixTest": 10, "AccessPublicCompilationTest": 4}
 VERSION = "1.2.3"
 COMMIT = "a" * 40
 
@@ -20,10 +27,11 @@ def make_fixture(repository, manifest):
                 "database.verified-versions": "11.4.5", "migration.current": "V8",
                 "migration.supported-starts": "empty,current",
                 "embedded-auth.public-api": "AuthenticatedActor,EnableOrcaEmbeddedAuth,OrcaProtectedCommand",
+                "access.public-api": ",".join(ACCESS),
                 "audit.public-api": ",".join(API), "unsupported-combinations": "Java below 21"}
     for suffix, extension in [(".jar", ".class"), ("-sources.jar", ".java"), ("-javadoc.jar", ".html")]:
         with zipfile.ZipFile(directory / ("orca-" + VERSION + suffix), "w") as jar:
-            for name in API:
+            for name in AUTH + API + ACCESS:
                 jar.writestr(name.replace(".", "/") + extension, "synthetic inventory member")
             if suffix == ".jar":
                 jar.writestr("META-INF/orca/backend-artifact-compatibility.properties",
@@ -44,10 +52,11 @@ def make_fixture(repository, manifest):
 def make_reports(consumer):
     reports = Path(consumer) / "target/surefire-reports"
     reports.mkdir(parents=True, exist_ok=True)
-    for name, count in [("AuditArtifactConsumerTest", 6), ("AuditPublicCompilationTest", 3), ("PublishedArtifactConsumerTest", 4), ("AuditArtifactFailureMatrixTest", 4), ("ConsumerRuntimeFailureTest", 4)]:
+    for name, count in [("AuditArtifactConsumerTest", 6), ("AuditPublicCompilationTest", 3), ("PublishedArtifactConsumerTest", 4), ("AuditArtifactFailureMatrixTest", 4), ("ConsumerRuntimeFailureTest", 4), *ACCESS_SUITES.items()]:
         full_name = "io.github.oneofwolvesbilly.orcaconsumer." + name
         (reports / ("TEST-" + full_name + ".xml")).write_text(
-            f'<testsuite name="{full_name}" tests="{count}" failures="0" errors="0" skipped="0"/>')
+            f'<testsuite name="{full_name}" tests="{count}" failures="0" errors="0" skipped="0">'
+            f'<properties><property name="orca.version" value="{VERSION}"/></properties></testsuite>')
 
 
 if __name__ == "__main__":

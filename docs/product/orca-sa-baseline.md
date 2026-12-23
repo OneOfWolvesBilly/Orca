@@ -642,7 +642,8 @@ their organization structures, membership, resource associations and permission
 rules. They need not adopt Orca's existing group model. Reference-core-04 now
 specifies one opt-in consumer-owned access decision and conditional execution
 boundary. SDD and DDD are complete; pure Java value/gate GREEN passes locally.
-Spring/HTTP integration and artifact proof remain pending. It does not
+Spring/HTTP and standalone development-artifact tests pass locally.
+Committed staged and published access proof remain pending. It does not
 provide organization administration or a universal permission model, and does
 not establish support in any existing artifact. This selected slice is separate
 from OPS; the existing Core V1 logging and publication gates remain open.

@@ -12,9 +12,14 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 GROUP = "io.github.oneofwolvesbilly"
+AUTH_NAMES = {"AuthenticatedActor", "EnableOrcaEmbeddedAuth", "OrcaProtectedCommand"}
+AUTH_API = {GROUP + ".orca.auth.api." + name for name in AUTH_NAMES}
 AUDIT_PREFIX = GROUP + ".orca.referencecore.application."
 AUDIT_API = {AUDIT_PREFIX + name for name in ("AuditActorId", "AuditEventType", "AuditOutcome",
              "AuditMetadataEntry", "AuditMetadata", "AuditRecord", "AuditRecorder")}
+ACCESS_API = {GROUP + ".orca.referencecore.api.access." + name for name in (
+    "AccessTarget", "AccessRequest", "AccessDecision", "AccessPolicy", "AccessGate", "EnableOrcaAccessControl")}
+PUBLIC_API = AUTH_API | AUDIT_API | ACCESS_API
 METADATA = "META-INF/orca/backend-artifact-compatibility.properties"
 
 
@@ -70,19 +75,23 @@ def inspect(repository, version):
             require(len(names) == len(set(names)), "Duplicate archive member")
             require(jar.testzip() is None, "Corrupt archive member")
             extension = ".java" if name.endswith("-sources.jar") else ".html" if name.endswith("-javadoc.jar") else ".class"
-            require(all(api.replace(".", "/") + extension in names for api in AUDIT_API), "Missing audit API member")
-            require(not any("RecordingAuditRecorder" in item or "orcaconsumer/" in item or "orcafixture/" in item
-                            or item.endswith("Test.class") or item.endswith("Test.java") for item in names), "Test asset in artifact")
+            require(all(api.replace(".", "/") + extension in names for api in PUBLIC_API),
+                    "Missing public API member")
+            forbidden = ("accessfixture/", "RecordingAuditRecorder", "orcaconsumer/", "orcafixture/")
+            require(not any(item.endswith(("Test.class", "Test.java")) or any(part in item for part in forbidden)
+                            for item in names), "Test asset in artifact")
             if extension == ".class":
                 lines = jar.read(METADATA).decode("utf-8").splitlines()
                 metadata = unique_pairs(tuple(line.split("=", 1)) for line in lines if line and not line.startswith("#"))
     require(metadata is not None, "Missing compatibility metadata")
     require(metadata.get("orca.version") == version, "Artifact version mismatch")
     require(re.fullmatch(r"[0-9a-f]{40}", metadata.get("orca.source-commit", "")), "Invalid artifact source commit")
-    declared = [name.strip() for name in metadata.get("audit.public-api", "").split(",")]
-    require(len(declared) == 7 and set(declared) == AUDIT_API, "Audit API declaration mismatch")
+    for key, api in (("embedded-auth.public-api", AUTH_NAMES), ("audit.public-api", AUDIT_API),
+                     ("access.public-api", ACCESS_API)):
+        declared = [name.strip() for name in metadata.get(key, "").split(",")]
+        require(len(declared) == len(api) and set(declared) == api, "Public API declaration mismatch")
     for key in ("java.release", "java.verified-runtimes", "spring-boot.supported", "database.product",
-                "database.verified-versions", "migration.current", "migration.supported-starts", "embedded-auth.public-api"):
+                "database.verified-versions", "migration.current", "migration.supported-starts"):
         require(metadata.get(key) and metadata[key] != "UNSET" and "@" not in metadata[key], "Incomplete compatibility metadata")
     return directory, metadata, hashes
 
@@ -113,12 +122,17 @@ def create(repository, version, source_commit, level, output):
 def results(consumer, manifest, output):
     expected = json.loads(Path(manifest).read_text(), object_pairs_hook=unique_pairs)
     suites = {"AuditArtifactConsumerTest": 6, "AuditPublicCompilationTest": 3, "PublishedArtifactConsumerTest": 4,
-              "AuditArtifactFailureMatrixTest": 4, "ConsumerRuntimeFailureTest": 4}
+              "AuditArtifactFailureMatrixTest": 4, "ConsumerRuntimeFailureTest": 4,
+              "AccessHostATest": 3, "AccessHostBTest": 3, "AccessFailureMatrixTest": 10,
+              "AccessPublicCompilationTest": 4}
+    version = expected["coordinate"].rsplit(":", 1)[1]
     counts = {}
     for name, minimum in suites.items():
         report = Path(consumer) / "target/surefire-reports" / ("TEST-io.github.oneofwolvesbilly.orcaconsumer." + name + ".xml")
         root = ET.fromstring(report.read_bytes())
         require(root.get("name") == "io.github.oneofwolvesbilly.orcaconsumer." + name, "Unexpected test report")
+        versions = [prop.get("value") for prop in root.findall("./properties/property[@name='orca.version']")]
+        require(versions == [version], "Test report version mismatch")
         count = int(root.get("tests", "0"))
         require(count >= minimum and all(root.get(key) == "0" for key in ("failures", "errors", "skipped")), "Incomplete consumer test proof")
         counts[name] = count

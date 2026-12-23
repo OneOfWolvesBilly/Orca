@@ -14,7 +14,13 @@ class ConsumerSourceBoundary {
         ROOT + ".referencecore.application.AuditActorId", ROOT + ".referencecore.application.AuditEventType",
         ROOT + ".referencecore.application.AuditOutcome", ROOT + ".referencecore.application.AuditMetadataEntry",
         ROOT + ".referencecore.application.AuditMetadata", ROOT + ".referencecore.application.AuditRecord",
-        ROOT + ".referencecore.application.AuditRecorder");
+        ROOT + ".referencecore.application.AuditRecorder",
+        ROOT + ".referencecore.api.access.AccessTarget",
+        ROOT + ".referencecore.api.access.AccessRequest",
+        ROOT + ".referencecore.api.access.AccessDecision",
+        ROOT + ".referencecore.api.access.AccessPolicy",
+        ROOT + ".referencecore.api.access.AccessGate",
+        ROOT + ".referencecore.api.access.EnableOrcaAccessControl");
 
     public static void main(String[] args) throws Exception {
         if (args.length != 1) throw new IllegalArgumentException("Expected consumer source directory");

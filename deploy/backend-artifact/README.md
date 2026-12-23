@@ -1,5 +1,12 @@
 # Backend artifact release candidate
 
+## Access development verification (2026-12-22)
+
+The [reference-core-04 checkpoint](../../docs/ddd/reference-core/04-consumer-owned-access-decision.md#independent-consumer-and-artifact-green-2026-12-22)
+records a local development assembly and 41 standalone tests. A committed
+candidate with verified MariaDB evidence is still required. The staged
+record below covers only the earlier auth/audit contract.
+
 ## Current Staged Verification (2026-11-09)
 
 Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private
@@ -76,10 +83,12 @@ ORCA_RELEASE_EVIDENCE_OUTPUT=/absolute/path/to/new-consumer-result.json \
 
 Verification copies only the fixture POM and source/resources into a temporary
 directory, excludes generated classes/JARs/target output, parses Java imports
-and qualified references against the exact three auth plus seven audit types,
+and qualified references against the three auth, seven audit and six access
+types named in the owning specs,
 and starts with a fresh Maven repository. Maven strict checksums, the retained
 manifest, complete JAR/POM/sources/Javadoc inventory, resolution origin, and
-successful audit/compilation/auth/migration/runtime-failure test reports must all pass. Maven
+successful access/audit/compilation/auth/migration/runtime-failure reports
+with the requested orca.version must all pass. Maven
 success without the expected reports is insufficient.
 
 `ORCA_RELEASE_EVIDENCE_OUTPUT` is optional and must name a new file. Its report
@@ -93,8 +102,13 @@ auth enablement, credential seeding or a database; the four existing auth and
 migration tests remain independent regressions. Four runtime-failure tests cover
 missing/blank/malformed/literal-null datasource URLs, a null provider and duplicate
 providers in an environment isolated from positive-test datasource values.
-All five suites (21 tests) are mandatory in the result gate. Only the seven audit types
-named in reference-core-03 are supported; sibling public classes are not APIs.
+All five existing suites (21 tests) remain mandatory. The verifier also requires
+AccessHostATest (3), AccessHostBTest (3), AccessFailureMatrixTest (10) and
+AccessPublicCompilationTest (4). Only the exact approved types are supported.
+
+Use the default repository wrapper (Maven 3.9.12). The source check expects
+the exact orca-under-test repository ID. Maven 3.10.2 produced suffixed origin
+IDs locally and failed that check.
 
 ## Publish to GitHub Packages
 

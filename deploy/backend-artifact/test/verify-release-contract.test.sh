@@ -241,7 +241,7 @@ assert_contains "independent consumer pins the Orca artifact" "$FIXTURE_POM" '<a
 assert_contains "independent consumer receives an exact Orca version" "$FIXTURE_POM" '<version>${orca.version}</version>'
 assert_contains "independent consumer receives its repository boundary" "$FIXTURE_POM" '<url>${orca.repository.url}</url>'
 assert_fixture_outside_reactor "keeps the independent consumer outside the Orca reactor"
-assert_public_orca_imports_only "allows only the ten approved Orca public types"
+assert_public_orca_imports_only "allows only the sixteen approved Orca public types"
 assert_no_copied_orca_sources "copies neither Orca source nor Flyway migrations"
 
 assert_file "provides the published artifact consumer integration test" "$FIXTURE_TEST"

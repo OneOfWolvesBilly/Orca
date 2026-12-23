@@ -1,6 +1,6 @@
 # Deployment 03 - Versioned Backend Artifact Delivery
 
-## Specified Access Contract Increment (2026-11-29; Not Implemented)
+## Access Contract Increment (local GREEN 2026-12-22)
 
 [reference-core-04](../reference-core/04-consumer-owned-access-decision.md)
 owns the new consumer-policy behavior. For a future candidate implementing
@@ -14,7 +14,8 @@ All other restrictions remain; no package-wide allowance is granted.
 Require independent compilation, binary/source/Javadoc inventory, dependency
 guard negatives and both synthetic policy hosts defined by reference-core-04,
 including its applicable AC1-AC11 failure matrix and unchanged existing
-auth/audit/migration checks. DDD is complete; TDD and implementation remain pending. Existing
+auth/audit/migration checks. The development assembly passed 41 standalone
+tests on H2. This includes both hosts and the access failure matrix. Existing
 staged evidence proves only the older API. A new candidate must bind its exact
 source, bytes, runtime and consumer results; publication and authenticated
 retrieval remain separately authorized. No release version or Java migration

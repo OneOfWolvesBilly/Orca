@@ -1,6 +1,6 @@
 # DDD - Deployment 03 - Versioned Backend Artifact Delivery
 
-## Access Increment Design (2026-12-02; Not Implemented)
+## Access Increment (local GREEN 2026-12-22)
 
 Derived only from deployment-03's access increment and reference-core-04.
 The [access DDD](../reference-core/04-consumer-owned-access-decision.md)
@@ -14,8 +14,11 @@ types to the existing ten types. Align source guard, independent compilation,
 binary/source/Javadoc inventory and version-specific compatibility API metadata;
 internal types remain forbidden. Fixture policies stay outside the production
 artifact. Older ten-type audit evidence remains valid for its original scope,
-not access proof. SDD/DDD are complete; tests, implementation, committed staged
-proof and separately authorized published retrieval remain pending. No version,
+not access proof. The [independent RED checkpoint](../reference-core/04-consumer-owned-access-decision.md#independent-consumer-and-artifact-red-2026-12-22)
+records standalone tests, guard, inventory and report failures. The
+[local GREEN checkpoint](../reference-core/04-consumer-owned-access-decision.md#independent-consumer-and-artifact-green-2026-12-22)
+records 41 standalone tests and exact sixteen-type inventory verification.
+Committed staged proof and published retrieval remain pending. No release version,
 runtime upgrade, credential action or publication is selected by this design.
 
 ## Current Staged Verification (2026-11-09)
