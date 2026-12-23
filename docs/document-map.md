@@ -182,6 +182,10 @@ the slice is traceable to a workflow gap or existing workflow protection need.
 
 ## Current Staged Execution Evidence
 
+[Reference-core-04 staged verification](../deploy/backend-artifact/evidence/2026-12-23-staged-access-proof/README.md)
+records the private 0.2.0 build, exact component hashes, both hosts and
+the empty/current MariaDB runs. This is derived execution evidence.
+
 `deploy/backend-artifact/evidence/2026-11-09-staged-audit-proof/README.md` records
 the committed public audit candidate and independent Java 21/MariaDB consumer
 matrix. It is derived execution evidence, not publication or new behavior

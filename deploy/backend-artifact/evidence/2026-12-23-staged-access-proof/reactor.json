@@ -1,0 +1,833 @@
+{
+  "io.github.oneofwolvesbilly.orca.auth.api.AuthenticatedActorTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "rejects_missing_or_blank_actor_id",
+      "creates_actor_with_one_non_blank_id"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.application.ConfirmProvisioningIdentityVerificationUseCaseTest": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "handle_verifies_and_saves_pending_request_when_code_matches",
+      "handle_rejects_malformed_request_id_with_verification_failure",
+      "handle_rejects_unknown_request_with_verification_failure",
+      "handle_uses_same_failure_for_expired_already_verified_and_code_mismatch"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.application.EstablishCurrentUserContextUseCaseTest": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "handle_rejects_when_more_than_one_authenticated_user_is_presented",
+      "handle_rejects_when_presented_user_id_is_blank",
+      "handle_establishes_context_when_exactly_one_authenticated_user_is_presented",
+      "handle_rejects_when_no_authenticated_user_is_presented",
+      "handle_rejects_when_presented_user_id_is_not_registered"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.application.LogoutSessionUseCaseTest": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "logout_with_expired_session_id_returns_safe_logout_outcome",
+      "logout_with_missing_session_input_returns_safe_logout_outcome",
+      "logout_with_active_presented_session_persists_revoked_session_state",
+      "logout_with_unknown_session_id_returns_safe_logout_outcome"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.application.PasswordLoginUseCaseTest": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "handle_rejects_failed_credentials_with_audit_reference_without_creating_session",
+      "result_uses_persisted_expiry_when_storage_has_lower_timestamp_precision",
+      "handle_creates_and_saves_session_after_successful_credential_verification",
+      "handle_maps_missing_or_blank_inputs_to_login_rejection_with_audit_references",
+      "missing_persisted_session_cannot_produce_a_successful_login_result",
+      "credential_verifier_receives_validated_login_identifier_and_password"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.application.ProvisionRegisteredUserIdentityUseCaseTest": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "handle_rejects_blank_requested_user_id",
+      "handle_rejects_when_actor_lacks_it_admin_role",
+      "handle_provisions_regular_registered_user_identity_when_actor_is_it_admin",
+      "handle_rejects_when_requested_user_id_is_already_registered"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.application.ResolveCurrentUserContextFromSessionUseCaseTest": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "unknown_session_is_rejected_as_unauthenticated",
+      "blank_session_id_is_rejected_as_unauthenticated",
+      "valid_session_establishes_current_user_context",
+      "session_for_unregistered_user_is_rejected_as_unauthenticated",
+      "expired_session_is_rejected_as_unauthenticated",
+      "missing_session_id_is_rejected_as_unauthenticated"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.domain.AuthenticatedSessionIdTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "of_accepts_non_blank_opaque_session_id",
+      "of_rejects_blank_session_id"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.domain.AuthenticatedSessionTest": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "create_binds_opaque_session_id_to_one_authenticated_user_with_bounded_lifetime",
+      "revoked_session_cannot_be_revoked_back_to_active",
+      "create_rejects_unbounded_or_expired_lifetime",
+      "active_session_can_be_revoked_without_changing_identity_or_lifetime",
+      "expired_session_cannot_establish_current_user_context",
+      "revoked_session_cannot_establish_current_user_context"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.domain.AuthenticatedUserIdTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "of_accepts_non_blank_user_id",
+      "of_rejects_blank_user_id"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.domain.CurrentUserContextTest": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "establish_contains_exactly_one_authenticated_user_id"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.domain.LoginFailureAuditRecordTest": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "create_records_failed_login_troubleshooting_state_server_side",
+      "create_requires_reference_timestamp_and_reason",
+      "create_allows_missing_login_identifier_to_remain_server_side_audit_detail"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.domain.LoginFailureReferenceIdTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "of_rejects_blank_reference_id",
+      "of_accepts_non_blank_opaque_reference_id"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.domain.LoginIdentifierTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "of_rejects_blank_login_identifier",
+      "of_accepts_non_blank_login_identifier"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.domain.ProvisioningVerificationRequestIdTest": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "of_accepts_uuid_string",
+      "of_rejects_null_uuid",
+      "of_rejects_malformed_uuid"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.domain.ProvisioningVerificationRequestTest": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "confirm_marks_pending_unexpired_request_as_verified_when_code_matches",
+      "confirm_rejects_expired_request",
+      "confirm_rejects_already_verified_request",
+      "confirm_rejects_code_mismatch"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.domain.RegisteredUserIdentityTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "of_accepts_authenticated_user_id",
+      "of_rejects_null_authenticated_user_id"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.domain.SubmittedPasswordTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "of_accepts_non_blank_password",
+      "of_rejects_blank_password"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.domain.VerificationCodeTest": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "of_accepts_non_blank_code",
+      "of_rejects_null_code",
+      "of_rejects_blank_code"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcAuthSystemRoleDirectoryTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "hasRole_returns_true_when_registered_user_has_system_role",
+      "hasRole_returns_false_when_registered_user_lacks_system_role"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcAuthenticatedSessionRepositoryTest": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "returns_empty_for_missing_session",
+      "returns_empty_for_expired_session",
+      "persists_null_revoked_at_for_new_session",
+      "create_persists_server_side_session_state",
+      "finds_authenticated_user_id_for_existing_unexpired_session",
+      "persists_revocation_for_existing_session_and_rejects_it_for_session_use"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcLoginCredentialVerifierTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "verify_rejects_unknown_identifier_wrong_password_and_unregistered_user_without_distinction",
+      "verify_returns_registered_user_for_matching_login_identifier_and_password_hash"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcLoginFailureAuditRecordRepositoryTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "save_does_not_persist_password_or_session_cookie_columns",
+      "save_persists_server_side_login_failure_audit_state"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcProvisioningVerificationRequestRepositoryTest": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "save_persists_verified_state",
+      "find_by_id_loads_pending_request_state",
+      "find_by_id_returns_empty_for_unknown_request"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.infrastructure.persistence.JdbcRegisteredUserIdentityRepositoryTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "save_persists_registered_user_identity",
+      "exists_returns_false_for_unknown_user_identity"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.infrastructure.spring.EmbeddedProtectedCommandStartupValidatorTest": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "mixed_supported_and_unsupported_methods_fail_startup",
+      "unprotected_handler_does_not_require_embedded_enablement",
+      "unsupported_protected_methods_fail_startup(RequestMethod)[1]",
+      "unsupported_protected_methods_fail_startup(RequestMethod)[2]",
+      "unsupported_protected_methods_fail_startup(RequestMethod)[3]",
+      "unsupported_protected_methods_fail_startup(RequestMethod)[4]",
+      "unspecified_protected_method_fails_startup",
+      "protected_declaration_without_embedded_enablement_fails_startup",
+      "supported_protected_command_methods_pass_startup_validation(RequestMethod)[1]",
+      "supported_protected_command_methods_pass_startup_validation(RequestMethod)[2]",
+      "supported_protected_command_methods_pass_startup_validation(RequestMethod)[3]",
+      "supported_protected_command_methods_pass_startup_validation(RequestMethod)[4]",
+      "type_level_protected_declaration_is_validated"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.web.CurrentUserContextArgumentResolverTest": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "supports_public_authenticated_actor_parameter",
+      "does_not_support_other_parameter_types",
+      "resolve_argument_rejects_when_request_has_no_established_current_user_context",
+      "supports_parameter_for_current_user_context",
+      "resolve_argument_returns_request_scoped_current_user_context",
+      "maps_internal_context_to_public_authenticated_actor"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.web.CurrentUserContextInterceptorTest": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "pre_handle_rejects_when_blank_session_cookie_is_presented",
+      "protected_command_methods_establish_and_store_current_user_context_before_execution(String)[1]",
+      "protected_command_methods_establish_and_store_current_user_context_before_execution(String)[2]",
+      "protected_command_methods_establish_and_store_current_user_context_before_execution(String)[3]",
+      "protected_command_methods_establish_and_store_current_user_context_before_execution(String)[4]",
+      "protected_command_methods_reject_before_execution_when_no_session_cookie_is_presented(String)[1]",
+      "protected_command_methods_reject_before_execution_when_no_session_cookie_is_presented(String)[2]",
+      "protected_command_methods_reject_before_execution_when_no_session_cookie_is_presented(String)[3]",
+      "protected_command_methods_reject_before_execution_when_no_session_cookie_is_presented(String)[4]",
+      "pre_handle_rejects_when_only_x_user_id_is_presented",
+      "pre_handle_rejects_when_session_is_unknown",
+      "pre_handle_does_not_require_context_for_unprotected_post_handler",
+      "pre_handle_rejects_multiple_session_cookies_without_selecting_one"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.web.CurrentUserContextResolverTest": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "resolve_rejects_when_session_user_is_not_registered",
+      "resolve_rejects_when_no_session_id_is_presented",
+      "resolve_establishes_context_when_valid_session_id_is_presented",
+      "resolve_rejects_when_session_is_unknown",
+      "resolve_rejects_when_blank_session_id_is_presented"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.web.LogoutSessionWebIntegrationTest": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "logout_revokes_only_the_presented_active_session_and_protected_commands_reject_it",
+      "logout_is_not_exposed_as_get",
+      "logout_returns_the_same_safe_response_for_no_active_session_conditions",
+      "logout_rejects_a_session_id_in_the_request_body_without_revoking_a_session"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.auth.web.PasswordLoginWebIntegrationTest": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "login_returns_session_cookie_and_persisted_expiry_without_sensitive_details",
+      "protected_commands_reject_missing_session_cookie",
+      "login_failure_returns_same_unauthorized_response_with_opaque_reference_without_session_cookie"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.application.AcceptInvitationUseCaseTest": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "handle_rejects_non_invitee_actor_without_saving_or_changing_group_state",
+      "handle_accepts_invitation_adds_member_removes_pending_invitation_and_saves_once",
+      "handle_rejects_non_pending_invitation_without_saving_or_changing_group_state",
+      "handle_rejects_unknown_invitation_without_saving_or_changing_group_state"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.application.CreateGroupUseCaseTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "handle_creates_group_persists_it_and_records_audit_event",
+      "spec01_handle_rejects_duplicate_group_id_without_saving_audit_or_changing_existing_group"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.application.InviteMemberUseCaseTest": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "spec02_handle_rejects_invitee_user_does_not_exist_without_saving_indexing_or_changing_group_state",
+      "unexpected_illegal_argument_dependency_failure_is_not_reclassified",
+      "spec02_handle_rejects_inviter_who_is_not_group_admin_without_saving_indexing_or_changing_group_state",
+      "spec02_handle_rejects_group_not_found_without_saving_indexing_or_changing_group_state",
+      "unexpected_dependency_failure_is_not_reclassified",
+      "spec02_handle_rejects_duplicate_pending_invitation_without_saving_indexing_or_changing_group_state",
+      "spec02_handle_rejects_invitee_already_member_without_saving_indexing_or_changing_group_state",
+      "handle_invites_member_persists_group_and_invitation_lookup_atomically"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.application.RejectInvitationUseCaseTest": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "handle_rejects_invitation_removes_pending_invitation_without_adding_member_and_saves_once",
+      "handle_rejects_non_invitee_actor_without_saving_or_changing_group_state",
+      "handle_rejects_non_pending_invitation_without_saving_or_changing_group_state",
+      "handle_rejects_unknown_invitation_without_saving_or_changing_group_state"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.application.RevokeInvitationUseCaseTest": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "handle_rejects_non_admin_actor_without_saving_or_changing_group_state",
+      "handle_revokes_invitation_removes_pending_invitation_without_adding_member_and_saves_once",
+      "handle_rejects_non_pending_invitation_without_saving_or_changing_group_state",
+      "handle_rejects_unknown_invitation_without_saving_or_changing_group_state"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.domain.GroupAcceptInvitationTest": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "acceptInvitation_marks_invitation_accepted_and_adds_member_atomically",
+      "acceptInvitation_rejects_when_accepting_user_is_not_invitee",
+      "acceptInvitation_rejects_when_invitation_status_is_not_pending",
+      "acceptInvitation_rejects_when_invitation_does_not_exist",
+      "acceptInvitation_rejects_when_invitee_is_already_member"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.domain.GroupCreationTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "create_allows_null_description_as_absent_optional",
+      "create_sets_identity_attributes_and_creator_as_admin_member"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.domain.GroupInvitationIdTest": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "rejects_blank_value"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.domain.GroupInviteMemberTest": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "inviteMember_rejects_blank_invitee_user_id",
+      "inviteMember_rejects_when_inviter_is_not_admin",
+      "inviteMember_rejects_duplicate_pending_invitation",
+      "inviteMember_creates_pending_invitation_when_inviter_is_admin",
+      "inviteMember_rejects_when_invitee_is_already_member"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.domain.GroupRejectInvitationTest": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "rejectInvitation_marks_invitation_rejected_and_removes_pending_link_atomically",
+      "rejectInvitation_rejects_when_invitee_is_already_member",
+      "rejectInvitation_rejects_when_rejecting_user_is_not_invitee",
+      "rejectInvitation_rejects_when_invitation_status_is_not_pending",
+      "rejectInvitation_rejects_when_invitation_does_not_exist"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.domain.GroupRevokeInvitationTest": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "revokeInvitation_rejects_when_invitation_status_is_not_pending",
+      "revokeInvitation_rejects_when_invitation_does_not_exist",
+      "revokeInvitation_marks_invitation_revoked_and_removes_pending_link_atomically",
+      "revokeInvitation_rejects_when_revoker_is_not_admin"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.infrastructure.auth.AuthRegisteredUserDirectoryAdapterTest": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "exists_uses_auth_registered_user_identity_source"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.infrastructure.persistence.JdbcGroupRepositoryAdapterTest": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "should_persist_rejected_invitation_state_and_pending_tracking",
+      "should_persist_accepted_invitation_state_and_membership",
+      "should_persist_revoked_invitation_state_and_pending_tracking",
+      "should_resolve_group_by_invitation_id_after_persistence",
+      "should_return_empty_for_unknown_group_or_invitation_id",
+      "should_persist_and_reload_group_by_id_with_pending_invitation",
+      "should_reject_invalid_persisted_group_state"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.web.OrganizationCommandControllerValidationTest": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "rejects_blank_group_id_and_missing_or_blank_invite_fields_before_use_case_execution",
+      "rejects_blank_invitation_id_for_every_action_before_use_case_execution",
+      "rejects_missing_or_blank_create_fields_before_use_case_execution"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.organization.web.OrganizationWebApiIntegrationTest": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "command_endpoints_map_other_domain_or_application_validation_failures_to_bad_request",
+      "command_endpoints_reject_blank_session_id",
+      "command_endpoints_map_every_terminal_invitation_retry_to_application_rejected",
+      "create_group_uses_session_authenticated_user_and_returns_group_id",
+      "invite_member_accept_reject_and_revoke_flow_uses_post_contracts",
+      "command_endpoints_map_actor_permission_mismatch_to_forbidden",
+      "non_post_requests_to_command_paths_do_not_require_current_user_context",
+      "command_endpoints_reject_x_user_id_without_valid_session",
+      "command_endpoints_reject_missing_session_cookie",
+      "unmapped_api_requests_do_not_require_current_user_context",
+      "create_group_accepts_session_cookie_issued_by_password_login",
+      "command_endpoints_reject_malformed_or_missing_required_request_bodies",
+      "command_endpoints_reject_unknown_and_expired_sessions_with_same_response",
+      "command_endpoints_map_unknown_group_or_invitation_to_not_found"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.referencecore.api.access.AccessValueContractTest": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "decision_has_only_explicit_allow_and_deny",
+      "rejects_missing_or_blank_request_actor(String)[1]",
+      "rejects_missing_or_blank_request_actor(String)[2]",
+      "rejects_missing_or_blank_request_actor(String)[3]",
+      "rejects_missing_or_blank_request_actor(String)[4]",
+      "rejects_missing_or_blank_request_actor(String)[5]",
+      "rejects_missing_request_target",
+      "preserves_opaque_values_without_trimming_case_folding_or_catalog_lookup",
+      "rejects_each_missing_or_blank_target_component(String)[1]",
+      "rejects_each_missing_or_blank_target_component(String)[2]",
+      "rejects_each_missing_or_blank_target_component(String)[3]",
+      "rejects_each_missing_or_blank_target_component(String)[4]",
+      "rejects_each_missing_or_blank_target_component(String)[5]"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.referencecore.application.AuditPublicContractTest": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "constructors_and_factories_reject_missing_and_blank_identifiers",
+      "full_creation_paths_reject_invalid_fields_before_recording",
+      "defaults_value_equality_and_defensive_copy_are_preserved",
+      "recorder_has_no_implicit_deduplication_or_failure_policy",
+      "erased_collection_misuse_is_rejected_before_recording",
+      "metadata_paths_reject_invalid_entries_and_duplicate_keys"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.referencecore.application.AuditRecordTest": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "creates_record_without_optional_fields",
+      "metadata_is_immutable_after_creation",
+      "creates_product_neutral_audit_record",
+      "rejects_blank_optional_identifiers",
+      "rejects_blank_or_duplicate_metadata_entries",
+      "rejects_missing_or_blank_required_fields"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.referencecore.application.AuditRecorderTest": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "consuming_product_maps_its_typed_event_outside_reference_core",
+      "recorder_failure_remains_observable_to_the_caller",
+      "replaceable_recorders_receive_the_same_validated_record"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.referencecore.application.ClientDiagnosticRecordTest": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "rejects_response_status_outside_http_range",
+      "client_failure_reference_must_be_uuid",
+      "transport_failure_rejects_response_status",
+      "creates_allowlisted_client_diagnostic_record"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.referencecore.application.LookupClientDiagnosticUseCaseTest": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "it_admin_can_look_up_record_by_exact_reference",
+      "non_it_admin_cannot_look_up_record",
+      "unknown_reference_is_not_found"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.referencecore.application.RecordClientDiagnosticUseCaseTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "does_not_return_reference_when_persistence_fails",
+      "persists_record_before_returning_server_generated_reference"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.referencecore.application.access.DefaultAccessGateTest": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "each_call_uses_its_own_actor_target_and_callback",
+      "null_decision_is_evaluation_failure_not_allow_or_deny",
+      "deny_calls_policy_once_and_never_executes_operation",
+      "null_gate_arguments_fail_before_policy_or_operation(int)[1]",
+      "null_gate_arguments_fail_before_policy_or_operation(int)[2]",
+      "null_gate_arguments_fail_before_policy_or_operation(int)[3]",
+      "separate_consumer_policies_can_disagree_without_changing_the_target",
+      "policy_runtime_failures_are_normalized_without_retry_or_execution",
+      "reevaluates_each_call_and_never_reuses_a_previous_allow",
+      "callback_failure_propagates_unchanged_and_is_not_retried",
+      "evaluates_exact_actor_and_target_before_running_once_on_the_same_thread",
+      "consumer_policy_rejects_unknown_actor_resource_and_action_without_effects"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.referencecore.infrastructure.persistence.JdbcClientDiagnosticRecordRepositoryTest": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "schema_has_no_generic_or_sensitive_payload_columns",
+      "persists_and_loads_allowlisted_client_diagnostic_fields"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.referencecore.web.ClientDiagnosticWebIntegrationTest": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "ingestion_rejects_unknown_fields_without_persisting_record",
+      "ingestion_rejects_missing_required_field",
+      "malformed_and_unknown_references_use_same_not_found_error",
+      "ingestion_rejects_invalid_response_status_combinations",
+      "lookup_requires_session_and_it_admin_role",
+      "unauthenticated_client_records_safe_diagnostic_and_it_admin_looks_it_up"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.referencecore.web.OrganizationFailureTranslationTest": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "translates_typed_meaning_independently_of_message_wording"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orca.referencecore.web.StableApiErrorContractIntegrationTest": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "unsupported_method_uses_stable_method_not_allowed_error",
+      "unexpected_exception_uses_safe_internal_error",
+      "unexpected_illegal_argument_exception_uses_safe_internal_error",
+      "unmapped_api_route_uses_stable_not_found_error",
+      "malformed_request_body_uses_stable_validation_error",
+      "protected_request_without_session_uses_stable_unauthenticated_error"
+    ]
+  },
+  "io.github.oneofwolvesbilly.accessfixture.AccessHttpTest": {
+    "tests": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "unsupportedActionIsDeniedAtTheGate",
+      "queryAndHeadersCannotReplaceActorOrTarget",
+      "rejectsMismatchedIneligibleOrUnknownTarget(String)[1]",
+      "rejectsMismatchedIneligibleOrUnknownTarget(String)[2]",
+      "rejectsMismatchedIneligibleOrUnknownTarget(String)[3]",
+      "rejectsMismatchedIneligibleOrUnknownTarget(String)[4]",
+      "rejectsMismatchedIneligibleOrUnknownTarget(String)[5]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[1]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[2]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[3]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[4]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[5]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[6]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[7]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[8]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[9]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[10]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[11]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[12]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[13]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[14]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[15]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[16]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[17]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[18]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[19]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[20]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[21]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[22]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[23]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[24]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[25]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[26]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[27]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[28]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[29]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[30]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[31]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[32]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[33]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[34]",
+      "invalidSelectorsNeverInvokePolicyOrCallback(String)[35]",
+      "callbackFailureIsInternalAndNeverRetried",
+      "policyFaultCannotSelectResponseOrRetry(RuntimeException)[1]",
+      "policyFaultCannotSelectResponseOrRetry(RuntimeException)[2]",
+      "policyFaultCannotSelectResponseOrRetry(RuntimeException)[3]",
+      "policyFaultCannotSelectResponseOrRetry(RuntimeException)[4]",
+      "policyFaultCannotSelectResponseOrRetry(RuntimeException)[5]",
+      "independentHostsRequireMembershipOrAdditionalGrant",
+      "pathCannotSupplyAnActorOrAction",
+      "sameRequestReevaluatesAfterMembershipLoss",
+      "authenticationPrecedesBindingAndPolicy(String)[1]",
+      "authenticationPrecedesBindingAndPolicy(String)[2]",
+      "authenticationPrecedesBindingAndPolicy(String)[3]",
+      "authenticationPrecedesBindingAndPolicy(String)[4]",
+      "authenticationPrecedesBindingAndPolicy(String)[5]",
+      "authenticationPrecedesBindingAndPolicy(String)[6]",
+      "authenticationPrecedesBindingAndPolicy(String)[7]",
+      "authenticationPrecedesBindingAndPolicy(String)[8]",
+      "programmingErrorsAreInternal(Fault)[1]",
+      "programmingErrorsAreInternal(Fault)[2]",
+      "programmingErrorsAreInternal(Fault)[3]",
+      "mappedCallbackFailureKeepsExistingClassification"
+    ]
+  },
+  "io.github.oneofwolvesbilly.accessfixture.AccessStartupTest": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "requiresPolicy",
+      "importedAuthAndSinglePolicyInstallOneGate",
+      "optInIsARuntimeTypeAnnotation",
+      "rejectsTwoPolicies",
+      "primaryCannotHideSecondPolicy",
+      "requiresEmbeddedAuth",
+      "authOnlyNeedsNoPolicyAndDoesNotInstallGate",
+      "policyAloneDoesNotOptIn"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orcafixture.EmbeddedAuthConsumerContractTest": {
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "attacker_controlled_actor_header_cannot_create_or_replace_session_actor",
+      "attacker_controlled_actor_body_cannot_create_or_replace_session_actor",
+      "every_supported_method_establishes_the_session_actor_before_handler_execution(RequestMethod)[1]",
+      "every_supported_method_establishes_the_session_actor_before_handler_execution(RequestMethod)[2]",
+      "every_supported_method_establishes_the_session_actor_before_handler_execution(RequestMethod)[3]",
+      "every_supported_method_establishes_the_session_actor_before_handler_execution(RequestMethod)[4]",
+      "attacker_controlled_actor_parameter_cannot_replace_session_actor",
+      "attacker_controlled_actor_path_cannot_create_or_replace_session_actor",
+      "every_supported_method_rejects_before_handler_execution_without_a_session(RequestMethod)[1]",
+      "every_supported_method_rejects_before_handler_execution_without_a_session(RequestMethod)[2]",
+      "every_supported_method_rejects_before_handler_execution_without_a_session(RequestMethod)[3]",
+      "every_supported_method_rejects_before_handler_execution_without_a_session(RequestMethod)[4]",
+      "login_supplies_one_actor_to_fixture_and_logout_prevents_reuse",
+      "protected_declaration_without_embedded_enablement_fails_application_startup",
+      "session_failure_set_and_demo_header_never_execute_fixture"
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  ".jar": [
+    "io/github/oneofwolvesbilly/orca/auth/api/AuthenticatedActor.class",
+    "io/github/oneofwolvesbilly/orca/auth/api/EnableOrcaEmbeddedAuth.class",
+    "io/github/oneofwolvesbilly/orca/auth/api/OrcaProtectedCommand.class",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessDecision.class",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessGate.class",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessPolicy.class",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessRequest.class",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessTarget.class",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/EnableOrcaAccessControl.class",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditActorId.class",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditEventType.class",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditMetadata.class",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditMetadataEntry.class",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditOutcome.class",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditRecord.class",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditRecorder.class"
+  ],
+  "migrations": [
+    {
+      "path": "db/migration/V1__init.sql",
+      "sha256": "bc505f91dd3608820d509354ffc80c676a6746eb23fcab1df4f21d8bba64a5b7"
+    },
+    {
+      "path": "db/migration/V2__auth_registered_user_identities.sql",
+      "sha256": "74a59e47c0d0913cceaf192ad23009fa5bd0fa732ef0f3780a0d58174683925e"
+    },
+    {
+      "path": "db/migration/V3__auth_system_role_assignments.sql",
+      "sha256": "e478be5059663eeb1a1261acdced8280810ca8e13d65b326f5f6b9f9562f7803"
+    },
+    {
+      "path": "db/migration/V4__auth_provisioning_verification_requests.sql",
+      "sha256": "097ad74aaf8f3eb441e24f53235afd4d55aef3a3059add67f9996499bb780d36"
+    },
+    {
+      "path": "db/migration/V5__auth_password_login_sessions.sql",
+      "sha256": "95998e6a66fae8f7794bfaa7e639d86c53fb8aa62e15a4c86b3e13b2d7b34b68"
+    },
+    {
+      "path": "db/migration/V6__auth_login_failure_audits.sql",
+      "sha256": "7bf9900be1c726f8969f0c3fbf8e349905bcbea7fce197e1a5e12c4f2d981325"
+    },
+    {
+      "path": "db/migration/V7__reference_core_client_diagnostics.sql",
+      "sha256": "9f6ade0a3bd81e899c077b945aeb511ca6467e8ae5e8f9db583a74072fc60c0c"
+    },
+    {
+      "path": "db/migration/V8__auth_session_revocation.sql",
+      "sha256": "bc3daa32d578f54dc9d0435cb0cd2ae0ec64ecbbe7f7db6849d8a0320ad95a0a"
+    }
+  ],
+  "-sources.jar": [
+    "io/github/oneofwolvesbilly/orca/auth/api/AuthenticatedActor.java",
+    "io/github/oneofwolvesbilly/orca/auth/api/EnableOrcaEmbeddedAuth.java",
+    "io/github/oneofwolvesbilly/orca/auth/api/OrcaProtectedCommand.java",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessDecision.java",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessGate.java",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessPolicy.java",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessRequest.java",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessTarget.java",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/EnableOrcaAccessControl.java",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditActorId.java",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditEventType.java",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditMetadata.java",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditMetadataEntry.java",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditOutcome.java",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditRecord.java",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditRecorder.java"
+  ],
+  "-javadoc.jar": [
+    "io/github/oneofwolvesbilly/orca/auth/api/AuthenticatedActor.html",
+    "io/github/oneofwolvesbilly/orca/auth/api/EnableOrcaEmbeddedAuth.html",
+    "io/github/oneofwolvesbilly/orca/auth/api/OrcaProtectedCommand.html",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessDecision.html",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessGate.html",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessPolicy.html",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessRequest.html",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessTarget.html",
+    "io/github/oneofwolvesbilly/orca/referencecore/api/access/EnableOrcaAccessControl.html",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditActorId.html",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditEventType.html",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditMetadata.html",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditMetadataEntry.html",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditOutcome.html",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditRecord.html",
+    "io/github/oneofwolvesbilly/orca/referencecore/application/AuditRecorder.html"
+  ]
+}

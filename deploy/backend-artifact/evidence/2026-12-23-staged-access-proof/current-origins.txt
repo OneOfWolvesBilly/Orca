@@ -1,0 +1,6 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Wed Dec 23 02:18:14 UTC 2026
+orca-0.2.0-javadoc.jar>orca-under-test=
+orca-0.2.0-sources.jar>orca-under-test=
+orca-0.2.0.jar>orca-under-test=
+orca-0.2.0.pom>orca-under-test=

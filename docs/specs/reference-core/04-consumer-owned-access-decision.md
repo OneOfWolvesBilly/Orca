@@ -1,8 +1,10 @@
 # Spec 04 - Consumer-owned Access Decision
 
-Status: SDD / DDD complete; pure Java GREEN verified locally (2026-12-03);
-Spring/HTTP and standalone development-artifact GREEN verified locally
-(2026-12-22). Committed staged and published access proof remain pending.
+Status: Approved / Implemented.
+
+[Private staged verification, 2026-12-23](../../../deploy/backend-artifact/evidence/2026-12-23-staged-access-proof/README.md)
+completed the reference-core-04 behavior and consumer proof for `b68b963`.
+Publication and authenticated retrieval remain separate deployment-03 work.
 
 ## Intake and Authority
 
@@ -50,9 +52,9 @@ code. The new public enforcement mechanism is defined by this spec itself.
 | --- | --- | --- | --- |
 | authenticated actor | auth, auth-12 and auth-08/09/11/13 | three approved auth API types; existing HTTP/session behavior | implemented, fixture and staged proof exist |
 | stable HTTP failures | reference-core-01 | status/code/safe-message HTTP contract | implemented, existing web tests |
-| organization, membership, resource association and permission rule | consuming application | consumer implementation of AccessPolicy below | consumer responsibility; two synthetic implementations required for proof |
-| validation and conditional execution | reference-core, this spec | exact six types below | pure values, gate and Spring enablement verified locally |
-| artifact and source guard | deployment-03 | exact versioned Maven dependency and approved type inventory | local consumer and inventory verified, committed staged proof pending |
+| organization, membership, resource association and permission rule | consuming application | consumer implementation of AccessPolicy below | two independent consumer policies verified in staging |
+| validation and conditional execution | reference-core, this spec | exact six types below | verified in pure, reactor and standalone tests |
+| artifact and source guard | deployment-03 | exact versioned Maven dependency and approved type inventory | staged inventory and both fresh consumer builds passed |
 
 Consumer code may not import internal auth resolvers, organization repositories,
 role enums or persistence classes. A consumer does not query Orca tables to
@@ -64,7 +66,7 @@ consuming applications.
 
 The following six types are the direct consumer API under
 `io.github.oneofwolvesbilly.orca.referencecore.api.access`. No sibling or
-package-wide permission is implied. They are verified in a local development assembly only.
+package-wide permission is implied. All six types were verified in private candidate 0.2.0.
 
 | Type | Contract |
 | --- | --- |
@@ -196,11 +198,10 @@ code-owned. There is no shared cross-product identity or database assumption.
 
 ## Acceptance and Verification Mapping
 
-Every row requires automated proof. The DDD records 25 pure tests and 71
-Spring/HTTP tests passing locally for AC1–AC9, plus reactor regression for
-AC11. The local standalone consumer passed 41 tests covering both hosts,
-AC10 and the standalone AC11 regressions. Guard and component negatives
-pass locally. Committed staged/runtime and published proof remain pending.
+All eleven criteria have automated proof. The reactor passed 343 tests,
+including 25 pure access tests and 71 Spring/HTTP tests. The independent
+consumer passed 41 tests per MariaDB start. The [DDD evidence map](../../ddd/reference-core/04-consumer-owned-access-decision.md#staged-verification-and-slice-completion)
+connects the assertions and the staged records to each criterion.
 
 | ID | Normative outcome / failure class | Verification |
 | --- | --- | --- |
@@ -255,24 +256,21 @@ enforcement contract, not those products' security completeness.
 ## Affected Documents and SDD Closeout
 
 README, product baseline, workflow/capability maps and slice map record this
-locally verified consumer boundary. Deployment-03 records the
+implemented and staged consumer boundary. Deployment-03 records the
 conditional API/proof amendment; reference-core-01 records the opt-in error
 integration while preserving its existing response contract. Auth-12 and
-organization behavior are not superseded. Document-map, constraints and intake
-gate need no change: reference-core is already an approved support scope.
+organization behavior are not superseded. The document map links the staged proof.
+Constraints and the intake gate already cover the reference-core support scope.
 
 The matching [DDD note](../../ddd/reference-core/04-consumer-owned-access-decision.md)
 was completed after separate user authorization on 2026-12-02. It derives the
 existing contract without changing behavior. The matching error and delivery
 notes are aligned. Pure Java and Spring/HTTP tests pass locally.
-The DDD records local verification and outstanding artifact obligations.
+The DDD records the staged results and remaining release obligations.
 
-SDD closeout (2026-11-29): the selected ACCESS/ARCH/DOC/DELIVERY portions map to
-the contracts and AC1-AC11 above. All ten failure classes have planned automated
-proof; non-goals preserve every deferred remainder. The private handoff records
-promotion of this candidate only, with DDD next. No implemented/done marker,
-passing runtime test, or Core V1 release claim is made. The 2026-12-02 DDD
-closeout supersedes the historical DDD-next status above; the 2026-12-22
-local GREEN checkpoint supersedes earlier TDD-next entries. The independent
-development consumer passed locally. Committed candidate verification
-and publication require separate authorization.
+The original SDD (2026-11-29) and DDD (2026-12-02) were followed by
+pure Java, Spring/HTTP and independent consumer tests and implementation.
+On 2026-12-23 the staged candidate satisfied AC1–AC11. The selected
+ACCESS, ARCH, DOC and DELIVERY portions are complete. Broader architecture
+work, unrelated document repair and public delivery remain separate.
+Release version selection and publication require separate authorization.

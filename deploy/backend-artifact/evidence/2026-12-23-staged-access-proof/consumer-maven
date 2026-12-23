@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+umask 077
+for arg in "$@"; do
+  case "$arg" in
+    -Dmaven.repo.local=*) cache=${arg#*=} ;;
+    */consumer/pom.xml) consumer=${arg%/pom.xml} ;;
+  esac
+done
+test -d "$cache" && test -z "$(ls -A "$cache")"
+test ! -e "$consumer/target"
+test ! -e "$D/central/io/github/oneofwolvesbilly/orca"
+test -z "$(find "$consumer" -name '*.jar' -o -name '*.class')"
+echo 'Fresh Maven cache, clean consumer, third-party mirror excludes Orca' > "$D/evidence/$RUN-isolation.txt"
+docker run --rm --network "$NET" --env-file "$D/consumer.env" \
+  -v "$consumer:$consumer" -w "$consumer" -v "$cache:$cache" \
+  -v "$D/candidate:$D/candidate:ro" -v "$D/central:/central:ro" \
+  -v "$D/settings.xml:$D/settings.xml:ro" "$IMG" mvn -B -ntp "$@" >"$D/$RUN-maven.log" 2>&1
+python3 "$D/reports.py" "$D/evidence/$RUN-suites.json" "$consumer/target/surefire-reports"
+cp -R "$cache/io/github/oneofwolvesbilly/orca" "$D/$RUN-resolved"
+cp "$cache/io/github/oneofwolvesbilly/orca/$VERSION/_remote.repositories" "$D/evidence/$RUN-origins.txt"

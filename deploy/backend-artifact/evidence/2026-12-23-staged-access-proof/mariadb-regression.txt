@@ -1,0 +1,7 @@
+2026-12-23T02:15:29.434Z  INFO 97 --- [orca] [           main] org.flywaydb.core.FlywayExecutor         : Database: <isolated-db> (MariaDB 11.8)
+2026-12-23T02:15:29.437Z  WARN 97 --- [orca] [           main] o.f.c.internal.database.base.Database    : Using MariaDB 11.8 which is newer than the version Flyway has been verified with. The latest verified version of MariaDB is 11.7.
+2026-12-23T02:15:29.536Z  INFO 97 --- [orca] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 8 migrations to schema `orca_regression`, now at version v8 (execution time 00:00.004s)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.875 s -- in io.github.oneofwolvesbilly.orca.auth.web.PasswordLoginWebIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in io.github.oneofwolvesbilly.orca.auth.application.PasswordLoginUseCaseTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

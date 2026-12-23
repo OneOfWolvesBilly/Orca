@@ -1,0 +1,2 @@
+#!/bin/sh
+exec docker exec "$DB" sh -c 'MYSQL_PWD="$MARIADB_PASSWORD" mariadb --batch --skip-column-names -u "$MARIADB_USER" "$MARIADB_DATABASE" -e "$1"' sh "$1"

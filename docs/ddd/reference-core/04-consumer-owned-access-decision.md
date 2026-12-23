@@ -1,8 +1,10 @@
 # DDD Derivation - 04 Consumer-owned Access Decision
 
-Status: SDD / DDD complete; pure Java GREEN verified locally (2026-12-03);
-Spring/HTTP and standalone development-artifact GREEN verified locally
-(2026-12-22). Committed staged and published access proof remain pending.
+Status: Approved / Implemented.
+
+[Private staged verification, 2026-12-23](../../../deploy/backend-artifact/evidence/2026-12-23-staged-access-proof/README.md)
+completed the reference-core-04 behavior and consumer proof for `b68b963`.
+Publication and authenticated retrieval remain separate deployment-03 work.
 
 Derived from [reference-core-04](../../specs/reference-core/04-consumer-owned-access-decision.md),
 the access amendment to [reference-core-01](../../specs/reference-core/01-stable-api-error-contract.md)
@@ -154,9 +156,9 @@ deduplication or revocation of already-running operations is derived.
 
 ## Test Placement and Acceptance Traceability
 
-These are planned test responsibilities, not claims that tests exist or pass.
-Begin with pure value/gate RED tests before application/web infrastructure.
-There is no invented domain aggregate to satisfy the layer sequence.
+The table maps the required layers to the tests. The dated checkpoints
+below preserve the order of execution. The final staged checkpoint
+supersedes their earlier progress and next-step statements.
 
 | SDD proof | Test layer and evidence |
 | --- | --- |
@@ -208,7 +210,7 @@ passing reports nor the old audit artifact as access proof. Final verification
 still requires fresh authenticated canonical retrieval after separate release
 authorization; no local install or copied JAR substitutes for it.
 
-## Closeout and Next Layer
+## Historical DDD Closeout and Next Layer
 
 Design closeout 2026-12-02: all six public types, owner boundaries, wiring,
 failure normalization, consumer responsibilities and AC1-AC11 have placement.
@@ -517,7 +519,36 @@ consumer, verifier and test inputs. Its SHA-256 is
 c3c448050093ab4aead242c20cfa885b7a0ec902e6d2f6842144029a75ea1d3a.
 The result records base-only provenance and releaseComplete=false.
 
-No commit, delivery or publication. Formal staged evidence still requires
+At local GREEN the work was uncommitted. Formal staged evidence required
 a separately authorized committed source, an exact candidate with verified
 runtime metadata, and fresh two-host and empty/current MariaDB verification.
 Publication and authenticated retrieval remain separately gated.
+
+## Staged Verification and Slice Completion
+
+**Done on 2026-12-23.** The authorized sequence was SDD and DDD
+(`68a4a50`), pure gate tests and implementation (`5a1d04a`), Spring/HTTP
+and independent consumer tests and implementation (`b68b963`), then
+[private staged verification](../../../deploy/backend-artifact/evidence/2026-12-23-staged-access-proof/README.md). The staged source is the
+committed worktree version. This status makes no local-main delivery claim.
+
+| Criteria | Observed proof |
+| --- | --- |
+| AC1–AC2 | The reactor passed 13 value and 12 gate tests. The standalone compiler and failure suites checked invalid arguments and zero effects. |
+| AC3–AC4 | All 63 HTTP and 8 startup tests passed. The staged failure matrix repeated strict selector, session and wiring checks. |
+| AC5–AC6, AC9 | Host A allowed the member then denied after eligibility changed. Host B required its own grant. Both rejected a forged actor, mismatched resource and unsupported action. |
+| AC7–AC8 | Failure injection checked policy and callback counts, safe response fields and status codes, with no retries. |
+| AC10 | The source guard and inventory covered 3 auth, 7 audit and 6 access types. Both builds matched the original JAR, POM, sources and Javadoc hashes. Sixteen altered copies were rejected. |
+| AC11 | 257 backend and 86 fixture tests passed. Both clean consumers passed all 21 prior tests and 20 access tests. The second start preserved all eight migration records and the same 12 tables. |
+
+The [empty run](../../../deploy/backend-artifact/evidence/2026-12-23-staged-access-proof/empty-suites.json)
+and [current run](../../../deploy/backend-artifact/evidence/2026-12-23-staged-access-proof/current-suites.json)
+each passed nine suites without failures, errors or skips. Flyway reported
+a verified range through 11.7. The observed MariaDB result applies to
+11.8.10 with Temurin 21.0.10+7 and Spring Boot 4.0.1.
+
+The spec retains dependency owners and exact public boundaries. The
+reference-core-01 and deployment-03 amendments, indexes and planning
+dispositions reflect the staged result. No auth or organization rule
+changed. Public delivery, broader dependency enforcement and project-wide
+content authorization remain outside this behavior slice.

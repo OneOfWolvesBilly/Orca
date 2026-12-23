@@ -1,0 +1,19 @@
+ok - verifies an isolated consumer from staged artifacts
+ok - supports an absolute Maven command path containing spaces
+ok - uses exact coordinates and a clean Maven local repository
+ok - uses external Maven settings for an authenticated repository
+ok - rejects a relative Maven settings path before resolution
+ok - rejects a missing Maven settings file before resolution
+ok - rejects an absent repository boundary
+ok - rejects a blank repository boundary
+ok - rejects a malformed repository boundary
+ok - rejects credentials inside the repository URL
+ok - rejects duplicate repository inputs
+ok - fails when the requested artifact is missing
+ok - fails when the consumer runtime is incompatible
+ok - fails when dependency versions conflict
+ok - fails safely when repository access is unauthorized
+ok - fails when a stale artifact checksum is observed
+ok - fails when Maven exits unexpectedly
+ok - redacts release and runtime secrets from every result
+All staged release candidate verification tests passed.

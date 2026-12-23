@@ -1,6 +1,14 @@
 # Orca Workflow Map
 
-## Current Staged Verification (2026-11-09)
+## Current Staged Verification (2026-12-23)
+
+[Private candidate 0.2.0](../../deploy/backend-artifact/evidence/2026-12-23-staged-access-proof/README.md) was built from `b68b963`.
+Both policy hosts passed on Java 21 and MariaDB 11.8.10. Each of two fresh
+consumer builds passed 41 tests. The first applied V1–V8 to an empty schema.
+The second found V8 and left the migration history unchanged. Publication
+and authenticated retrieval remain open under deployment-03.
+
+## Earlier Audit Verification (2026-11-09)
 
 Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private
 staged artifact proof for `io.github.oneofwolvesbilly:orca:0.1.0` on Temurin
@@ -262,9 +270,8 @@ Core MVP / V1 alignment:
 - `reference-core-03` has an implemented audit envelope/port baseline; its
   owner-approved public artifact amendment is locally implemented and verified;
   committed staged verification passes; published verification remains pending.
-- `deployment-03` has implemented release tooling and staged auth/migration
-  verification. Its coordinated audit consumer repair passes local implementation/TDD and a
-  standalone development-artifact consumer; release evidence remains pending.
+- `deployment-03` verified auth, migrations, audit and reference-core-04
+  access behavior in private staging. Published retrieval remains pending.
 - `ORCA-OPS-01` safe structured logging and correlation remains a separate
   behavior gate requiring intake and sequencing before the final V1 candidate.
 - Explicitly authorized GitHub Packages publication and authenticated retrieval
@@ -297,9 +304,8 @@ Explicit unknowns:
 
 ## Workflow: Consumer-owned Access Decision
 
-Status: reference-core-04 SDD / DDD complete; pure Java GREEN verified locally;
-Spring/HTTP and both standalone hosts verified locally.
-Committed staged and published access proof remain pending.
+Status: reference-core-04 Approved / Implemented. Both policy hosts passed
+on the private staged candidate.
 
 An authenticated consumer user invokes a protected operation. The host obtains
 the actor through auth-12, supplies its own AccessPolicy, and executes the
@@ -310,7 +316,7 @@ different rules without importing Orca organization internals. No organization
 CRUD, policy storage, audit or logging is added. Existing auth-only handlers
 retain their behavior. See
 [reference-core-04](../specs/reference-core/04-consumer-owned-access-decision.md)
-for the exact failure set and public API. Artifact proof remains pending.
+for the exact failure set and public API.
 
 ## Workflow: Organization Membership
 

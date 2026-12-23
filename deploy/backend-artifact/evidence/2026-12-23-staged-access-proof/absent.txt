@@ -1,0 +1,6 @@
+[ERROR] 	Could not find artifact io.github.oneofwolvesbilly:orca:jar:0.0.20261223 in orca-under-test (file:///candidate)
+[ERROR] 	Could not find artifact io.github.oneofwolvesbilly:orca:jar:0.0.20261223 in central-offline (file:///central)
+[ERROR] 	Could not find artifact io.github.oneofwolvesbilly:orca:jar:sources:0.0.20261223 in orca-under-test (file:///candidate)
+[ERROR] 	Could not find artifact io.github.oneofwolvesbilly:orca:jar:sources:0.0.20261223 in central-offline (file:///central)
+[ERROR] 	Could not find artifact io.github.oneofwolvesbilly:orca:jar:javadoc:0.0.20261223 in orca-under-test (file:///candidate)
+[ERROR] 	Could not find artifact io.github.oneofwolvesbilly:orca:jar:javadoc:0.0.20261223 in central-offline (file:///central)

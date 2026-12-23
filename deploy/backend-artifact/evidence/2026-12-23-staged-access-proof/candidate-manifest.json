@@ -1,0 +1,27 @@
+{
+  "compatibility": {
+    "access.public-api": "io.github.oneofwolvesbilly.orca.referencecore.api.access.AccessTarget,io.github.oneofwolvesbilly.orca.referencecore.api.access.AccessRequest,io.github.oneofwolvesbilly.orca.referencecore.api.access.AccessDecision,io.github.oneofwolvesbilly.orca.referencecore.api.access.AccessPolicy,io.github.oneofwolvesbilly.orca.referencecore.api.access.AccessGate,io.github.oneofwolvesbilly.orca.referencecore.api.access.EnableOrcaAccessControl",
+    "audit.public-api": "io.github.oneofwolvesbilly.orca.referencecore.application.AuditActorId,io.github.oneofwolvesbilly.orca.referencecore.application.AuditEventType,io.github.oneofwolvesbilly.orca.referencecore.application.AuditOutcome,io.github.oneofwolvesbilly.orca.referencecore.application.AuditMetadataEntry,io.github.oneofwolvesbilly.orca.referencecore.application.AuditMetadata,io.github.oneofwolvesbilly.orca.referencecore.application.AuditRecord,io.github.oneofwolvesbilly.orca.referencecore.application.AuditRecorder",
+    "database.product": "MariaDB",
+    "database.verified-versions": "MariaDB 11.8.10-MariaDB-ubu2404",
+    "embedded-auth.public-api": "AuthenticatedActor,EnableOrcaEmbeddedAuth,OrcaProtectedCommand",
+    "java.release": "21",
+    "java.verified-runtimes": "OpenJDK Runtime Environment Temurin-21.0.10+7 (build 21.0.10+7-LTS)",
+    "migration.current": "V8",
+    "migration.supported-starts": "empty,current",
+    "orca.source-commit": "b68b9631b74158c110bd18dad5b6618f44d73cdd",
+    "orca.version": "0.2.0",
+    "spring-boot.supported": "4.0.1",
+    "unsupported-combinations": "Java below 21; Spring Boot outside 4.0.x; databases other than MariaDB; migrations newer than V8"
+  },
+  "coordinate": "io.github.oneofwolvesbilly:orca:0.2.0",
+  "evidenceLevel": "staged",
+  "format": 1,
+  "sha256": {
+    "orca-0.2.0-javadoc.jar": "a11ff7f095d0240c6c530eaa8610f0421bf1de2ca3c0e0d05c5e6ecc24fabaed",
+    "orca-0.2.0-sources.jar": "16ee4dd27b1c955bb9d904e7a3876bab589456c7b1e054e1e68140b4f362d7fb",
+    "orca-0.2.0.jar": "d99fbb815a3d9bddabe6fb67d0ae96931910148b6b26475d5ab8fe6964527445",
+    "orca-0.2.0.pom": "3d88b0c3368e7e16655e5ceeeae0980c96253a547632013f936c91c230a05aa7"
+  },
+  "sourceCommit": "b68b9631b74158c110bd18dad5b6618f44d73cdd"
+}

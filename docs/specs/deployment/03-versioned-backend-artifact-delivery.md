@@ -1,9 +1,9 @@
 # Deployment 03 - Versioned Backend Artifact Delivery
 
-## Access Contract Increment (local GREEN 2026-12-22)
+## Access Contract Increment (staged verification 2026-12-23)
 
 [reference-core-04](../reference-core/04-consumer-owned-access-decision.md)
-owns the new consumer-policy behavior. For a future candidate implementing
+owns the new consumer-policy behavior. For a candidate implementing
 that slice, add exactly AccessTarget, AccessRequest, AccessDecision,
 AccessPolicy, AccessGate and EnableOrcaAccessControl under
 `io.github.oneofwolvesbilly.orca.referencecore.api.access` to the existing
@@ -15,13 +15,20 @@ Require independent compilation, binary/source/Javadoc inventory, dependency
 guard negatives and both synthetic policy hosts defined by reference-core-04,
 including its applicable AC1-AC11 failure matrix and unchanged existing
 auth/audit/migration checks. The development assembly passed 41 standalone
-tests on H2. This includes both hosts and the access failure matrix. Existing
-staged evidence proves only the older API. A new candidate must bind its exact
-source, bytes, runtime and consumer results; publication and authenticated
-retrieval remain separately authorized. No release version or Java migration
-is selected by this SDD increment.
+tests on H2. Private candidate 0.2.0 repeated the same 41 tests on each
+MariaDB start. This increment applies to candidates with reference-core-04.
+The earlier ten-type audit contract remains scoped to its original candidate.
+The public release version and authenticated retrieval remain open.
 
-## Current Staged Verification (2026-11-09)
+## Current Staged Verification (2026-12-23)
+
+[Private candidate 0.2.0](../../../deploy/backend-artifact/evidence/2026-12-23-staged-access-proof/README.md) was built from `b68b963`.
+Both policy hosts passed on Java 21 and MariaDB 11.8.10. Each of two fresh
+consumer builds passed 41 tests. The first applied V1–V8 to an empty schema.
+The second found V8 and left the migration history unchanged. Publication
+and authenticated retrieval remain open under deployment-03.
+
+## Earlier Audit Verification (2026-11-09)
 
 Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private
 staged artifact proof for `io.github.oneofwolvesbilly:orca:0.1.0` on Temurin
@@ -521,9 +528,9 @@ adapters, auto-configuration metadata, and Flyway migrations required to run
 the already-supported Orca behavior.
 
 Packaging a class does not make that class public API. Direct source-level
-integration is limited to the three named `auth.api` types and the seven audit
-types explicitly approved by reference-core-03. This supersedes the former
-auth-only restriction without opening either entire package. Existing HTTP
+integration for the access candidate is limited to three auth types, seven
+reference-core-03 audit types and six reference-core-04 access types.
+The allowlist does not extend to any entire package. Existing HTTP
 contracts remain public only through their own authoritative specs.
 
 The artifact must not contain:
@@ -543,7 +550,8 @@ The artifact must not contain:
 | protected session resolution | auth | `auth-09` | auth-owned resolution invoked by the embedded boundary | regression tests |
 | logout and revocation | auth | `auth-11` | existing logout HTTP contract | regression tests |
 | stable rejection response | reference-core | `reference-core-01` | existing API error contract | regression tests |
-| public audit construction and recording | reference-core | reference-core-03 baseline and public artifact amendment | seven exact audit types; consumer-supplied recorder | A1-A5 and D-AUDIT-1 through D-AUDIT-5 locally verified; committed release proof pending |
+| public audit construction and recording | reference-core | reference-core-03 baseline and public artifact amendment | seven exact audit types; consumer-supplied recorder | A1–A5 verified in staging, published proof pending |
+| opt-in conditional execution | reference-core and consuming application | reference-core-04 | six exact access types, host-owned policy | both staged hosts passed AC1–AC11 as applicable |
 | artifact classes and resources | contributing Orca scopes | their current authoritative specs | packaged implementation behind approved public APIs | content inventory and test suite |
 | artifact packaging and delivery | `deployment` support scope | this spec | GitHub Packages Maven coordinate | staging and authenticated retrieval proofs |
 | build/release mechanism | `deployment` support scope | this spec | repeatable release command/workflow; secrets remain external | clean build, validation, and release evidence |
@@ -577,16 +585,16 @@ The consumer may:
 - annotate its Spring Boot application with `@EnableOrcaEmbeddedAuth`;
 - annotate a supported command handler with `@OrcaProtectedCommand`;
 - receive `AuthenticatedActor` at that handler boundary;
-- call the existing login and logout HTTP boundaries; and
+- call the existing login and logout HTTP boundaries;
+- opt in with EnableOrcaAccessControl and one consumer-owned AccessPolicy;
 - provide application-owned datasource and external runtime values; and
 - construct audit records and implement a recorder using only the seven
   owner-approved audit types, under reference-core-03.
 
 The consumer must not:
 
-- directly depend on any Orca type outside the three named auth types and
-  seven owner-approved audit types, including through static imports or fully
-  qualified references;
+- depend on any Orca type outside the exact candidate allowlist, including
+  through static imports or fully qualified references;
 - scan or instantiate Orca internal configuration classes by name;
 - parse or persist `ORCA_SESSION` itself;
 - copy Orca Java source or migration files;
@@ -709,8 +717,9 @@ The final proof must build a standalone consumer that:
 - uses the Orca GitHub Packages Maven registry as the only Orca artifact
   source;
 - pins the exact released Orca version;
-- depends directly only on the three named auth API types and seven exact
-  audit types approved by reference-core-03;
+- depends directly only on the approved auth and audit types plus the six
+  approved access types for a candidate with reference-core-04;
+- verifies both policy hosts and the failure matrix for that increment;
 - provides its own datasource and runtime values;
 - allows packaged Flyway migrations to establish Orca-owned schema;
 - starts the public embedded-auth entry point;
@@ -755,9 +764,10 @@ public inputs, so it requires explicit runtime coverage.
 4. A clean standalone consumer retrieves the artifact without an Orca checkout,
    repository-local install, copied source, or copied JAR; GitHub credentials
    are supplied only through external Maven settings.
-5. Consumer source depends directly only on the three named auth types and
-   the seven exact audit types approved by reference-core-03. D-AUDIT-1 guards
-   the complete source dependency boundary, not just ordinary imports.
+5. Consumer source stays within the exact public type set for the candidate.
+   The access increment adds only the six reference-core-04 types to the
+   earlier three auth and seven audit types. The guard covers ordinary and
+   static imports, wildcards and fully qualified references.
 6. The consumer starts `@EnableOrcaEmbeddedAuth`, declares one supported
    `@OrcaProtectedCommand`, and receives exactly one `AuthenticatedActor`.
 7. Existing login, actor resolution, logout, rejection, and session behavior
@@ -784,7 +794,8 @@ public inputs, so it requires explicit runtime coverage.
 | GitHub Packages publication is valid | explicit Maven deploy plus exact authenticated package retrieval |
 | isolated consumer obtains dependency | standalone project with clean local Maven repository and no Orca checkout |
 | no copied Orca source or JAR | fixture content/path assertion and build provenance inspection |
-| no unsupported Orca dependencies | D-AUDIT-1 allowlist, positive compilation and negative dependency guards; only the three auth and seven audit types |
+| no unsupported Orca dependencies | D-AUDIT-1 allowlist, positive compilation and negative dependency guards; exact candidate inventory including six access types for reference-core-04 |
+| opt-in access | reference-core-04 AC1–AC11, separate policy hosts, public compilation, failure matrix and nine version-matched reports |
 | public audit outcome | reference-core-03 A1-A5 and D-AUDIT-2 through D-AUDIT-5 at staged and published evidence levels |
 | public embedded-auth entry point starts | standalone consumer startup/integration test |
 | login and actor resolution are unchanged | existing auth-08/auth-09/auth-12 tests plus standalone happy path |

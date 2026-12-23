@@ -2,7 +2,7 @@
 
 Status: Approved / Implemented.
 
-## Access Integration (verified locally 2026-12-22)
+## Access Integration (verified in staging 2026-12-23)
 
 [reference-core-04](04-consumer-owned-access-decision.md) adds opt-in consumer
 policy enforcement. Its DENY maps to the existing 403 FORBIDDEN contract;
@@ -11,7 +11,7 @@ regardless of the thrown exception's incidental type or message. Consumer
 transport validation and authentication retain their existing 400 and 401
 contracts. Callback failures retain existing mappings. No public response
 field, role detail or exception message is added. AccessHttpTest and the standalone
-development consumer verify these mappings locally. Staged proof remains pending.
+consumer verified these mappings locally and in both staged MariaDB runs.
 
 ## Goal
 

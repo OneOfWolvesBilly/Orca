@@ -1,0 +1,12 @@
+auth_authenticated_sessions
+auth_login_credentials
+auth_login_failure_audits
+auth_provisioning_verification_requests
+auth_registered_users
+auth_system_role_assignments
+flyway_schema_history
+group_invitations
+group_members
+invitation_index
+organization_groups
+reference_core_client_diagnostics

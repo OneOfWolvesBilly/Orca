@@ -1,6 +1,14 @@
 # Orca Product / SA Baseline
 
-## Current Staged Verification (2026-11-09)
+## Current Staged Verification (2026-12-23)
+
+[Private candidate 0.2.0](../../deploy/backend-artifact/evidence/2026-12-23-staged-access-proof/README.md) was built from `b68b963`.
+Both policy hosts passed on Java 21 and MariaDB 11.8.10. Each of two fresh
+consumer builds passed 41 tests. The first applied V1–V8 to an empty schema.
+The second found V8 and left the migration history unchanged. Publication
+and authenticated retrieval remain open under deployment-03.
+
+## Earlier Audit Verification (2026-11-09)
 
 Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private
 staged artifact proof for `io.github.oneofwolvesbilly:orca:0.1.0` on Temurin
@@ -639,14 +647,11 @@ Status: role boundaries supported / full role management gap.
 
 Consumer direction selected on 2026-11-29: different embedded products own
 their organization structures, membership, resource associations and permission
-rules. They need not adopt Orca's existing group model. Reference-core-04 now
-specifies one opt-in consumer-owned access decision and conditional execution
-boundary. SDD and DDD are complete; pure Java value/gate GREEN passes locally.
-Spring/HTTP and standalone development-artifact tests pass locally.
-Committed staged and published access proof remain pending. It does not
-provide organization administration or a universal permission model, and does
-not establish support in any existing artifact. This selected slice is separate
-from OPS; the existing Core V1 logging and publication gates remain open.
+rules. They need not adopt Orca's existing group model. Reference-core-04
+implements opt-in access decisions and conditional execution. Both consumer
+policies passed in private staging. Organization administration and a shared
+permission model remain outside the slice. The Core V1 logging and publication
+gates remain open.
 
 Already supported:
 

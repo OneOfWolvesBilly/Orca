@@ -1,0 +1,5 @@
+openjdk version "17.0.21" 2026-10-20
+OpenJDK Runtime Environment Temurin-17.0.21+9 (build 17.0.21+9)
+OpenJDK 64-Bit Server VM Temurin-17.0.21+9 (build 17.0.21+9, mixed mode, sharing)
+Error: LinkageError occurred while loading main class io.github.oneofwolvesbilly.orca.referencecore.api.access.AccessGate
+	java.lang.UnsupportedClassVersionError: io/github/oneofwolvesbilly/orca/referencecore/api/access/AccessGate has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0

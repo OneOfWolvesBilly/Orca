@@ -1,6 +1,14 @@
 # Slice Map
 
-## Current Staged Verification (2026-11-09)
+## Current Staged Verification (2026-12-23)
+
+[Private candidate 0.2.0](../deploy/backend-artifact/evidence/2026-12-23-staged-access-proof/README.md) was built from `b68b963`.
+Both policy hosts passed on Java 21 and MariaDB 11.8.10. Each of two fresh
+consumer builds passed 41 tests. The first applied V1–V8 to an empty schema.
+The second found V8 and left the migration history unchanged. Publication
+and authenticated retrieval remain open under deployment-03.
+
+## Earlier Audit Verification (2026-11-09)
 
 Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private
 staged artifact proof for `io.github.oneofwolvesbilly:orca:0.1.0` on Temurin
@@ -120,16 +128,15 @@ frontend business rules.
 
 ## Reference Core
 
-`reference-core-04` has completed SDD and DDD and local pure Java GREEN.
-Spring/HTTP and standalone development-artifact tests pass locally.
-Committed staged and published access proof remain pending.
+Reference-core-04 meets its behavior and independent consumer criteria.
+Deployment-03 owns the separate publication and retrieval requirements.
 
 | Slice | Spec | DDD | Status |
 | --- | --- | --- | --- |
 | `reference-core-01` | [Stable API Error Contract](specs/reference-core/01-stable-api-error-contract.md) | [DDD](ddd/reference-core/01-stable-api-error-contract.md) | Done |
-| `reference-core-04` | [Consumer-owned Access Decision](specs/reference-core/04-consumer-owned-access-decision.md) | [DDD](ddd/reference-core/04-consumer-owned-access-decision.md) | Local consumer GREEN, staged proof pending |
+| `reference-core-04` | [Consumer-owned Access Decision](specs/reference-core/04-consumer-owned-access-decision.md) | [DDD](ddd/reference-core/04-consumer-owned-access-decision.md) | Done |
 | `reference-core-02` | [Client Diagnostics Foundation](specs/reference-core/02-client-diagnostics-foundation.md) | [DDD](ddd/reference-core/02-client-diagnostics-foundation.md) | Done |
-| `reference-core-03` | [Reusable Audit Recording Boundary](specs/reference-core/03-reusable-audit-recording-boundary.md) | [DDD](ddd/reference-core/03-reusable-audit-recording-boundary.md) | Approved / Implemented Locally / Committed Staged and Published Proof Pending |
+| `reference-core-03` | [Reusable Audit Recording Boundary](specs/reference-core/03-reusable-audit-recording-boundary.md) | [DDD](ddd/reference-core/03-reusable-audit-recording-boundary.md) | Approved / Implemented / Staged proof passed / Publication pending |
 
 ## Frontend
 
@@ -162,7 +169,7 @@ login readiness.
 | --- | --- | --- | --- |
 | `deployment-01` | [Local Runtime Build Plan](specs/deployment/01-secure-local-runtime-boundary.md) | [DDD](ddd/deployment/01-secure-local-runtime-boundary.md) | Approved support gate / no runtime assets |
 | `deployment-02` | [Local MariaDB Login Runtime](specs/deployment/02-local-mariadb-login-runtime.md) | [DDD](ddd/deployment/02-local-mariadb-login-runtime.md) | Implemented |
-| `deployment-03` | [Versioned Backend Artifact Delivery](specs/deployment/03-versioned-backend-artifact-delivery.md) | [DDD](ddd/deployment/03-versioned-backend-artifact-delivery.md) | Public Audit Repair Approved / Implemented Locally / Committed Staged and Runtime Proof Pending / Publication Proof Pending |
+| `deployment-03` | [Versioned Backend Artifact Delivery](specs/deployment/03-versioned-backend-artifact-delivery.md) | [DDD](ddd/deployment/03-versioned-backend-artifact-delivery.md) | Auth, audit and access verified in staging / Publication pending |
 
 ## Planned Contexts
 

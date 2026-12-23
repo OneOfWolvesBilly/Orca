@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+# The builder supplies an absolute POM path. Mount the clean Git export there.
+test "$1" = -f
+case "$2" in */orca_backend/pom.xml) root=${2%/orca_backend/pom.xml};; *) exit 65;; esac
+exec docker run --rm --network none -v "$D/source:$root" -w "$root" -v "$D/cache:/cache" \
+  -v "$D/central:/central:ro" -v "$D/settings.xml:/settings.xml:ro" \
+  -v "$D/candidate:$D/candidate" "$IMG" mvn -B -ntp -s /settings.xml -Dmaven.repo.local=/cache "$@"

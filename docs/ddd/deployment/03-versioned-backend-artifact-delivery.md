@@ -1,6 +1,6 @@
 # DDD - Deployment 03 - Versioned Backend Artifact Delivery
 
-## Access Increment (local GREEN 2026-12-22)
+## Access Increment (staged verification 2026-12-23)
 
 Derived only from deployment-03's access increment and reference-core-04.
 The [access DDD](../reference-core/04-consumer-owned-access-decision.md)
@@ -9,7 +9,7 @@ matrix in the independent consumer fixture. The verifier must require both
 hosts' reports and failure-matrix evidence, with missing/stale report negatives.
 Preserve the existing auth/audit/migration reports and fresh-repository proof.
 
-For this future candidate, the exact dependency closure adds the six access
+For this access candidate, the exact dependency closure adds the six access
 types to the existing ten types. Align source guard, independent compilation,
 binary/source/Javadoc inventory and version-specific compatibility API metadata;
 internal types remain forbidden. Fixture policies stay outside the production
@@ -18,10 +18,18 @@ not access proof. The [independent RED checkpoint](../reference-core/04-consumer
 records standalone tests, guard, inventory and report failures. The
 [local GREEN checkpoint](../reference-core/04-consumer-owned-access-decision.md#independent-consumer-and-artifact-green-2026-12-22)
 records 41 standalone tests and exact sixteen-type inventory verification.
-Committed staged proof and published retrieval remain pending. No release version,
+Committed staged proof passed. Published retrieval remains pending. No release version,
 runtime upgrade, credential action or publication is selected by this design.
 
-## Current Staged Verification (2026-11-09)
+## Current Staged Verification (2026-12-23)
+
+[Private candidate 0.2.0](../../../deploy/backend-artifact/evidence/2026-12-23-staged-access-proof/README.md) was built from `b68b963`.
+Both policy hosts passed on Java 21 and MariaDB 11.8.10. Each of two fresh
+consumer builds passed 41 tests. The first applied V1–V8 to an empty schema.
+The second found V8 and left the migration history unchanged. Publication
+and authenticated retrieval remain open under deployment-03.
+
+## Earlier Audit Verification (2026-11-09)
 
 Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private
 staged artifact proof for `io.github.oneofwolvesbilly:orca:0.1.0` on Temurin
@@ -605,7 +613,7 @@ repository-generated integrity metadata
 
 The release verifier inspects the binary JAR and rejects:
 
-- missing approved auth API classes or any of the seven audit classes;
+- missing approved auth, audit or applicable access API classes;
 - missing Spring auto-configuration metadata;
 - missing or reordered `db/migration` resources;
 - fixture classes, test classes, local environment files, credentials, or
@@ -668,8 +676,10 @@ It has:
 - its own Spring Boot application and datasource values;
 - direct source dependencies limited to `EnableOrcaEmbeddedAuth`,
   `OrcaProtectedCommand`, `AuthenticatedActor`, and the seven exact audit types
-  approved by reference-core-03;
-- one product-neutral protected command; and
+  approved by reference-core-03, plus the six reference-core-04 types for
+  the access increment;
+- the actor-only command and a separate test-only access command for the
+  two opt-in hosts;
 - integration tests for login, actor resolution, logout, and post-logout
   rejection; and
 - separate public audit consumption tests for A1-A5 without auth test seeding.

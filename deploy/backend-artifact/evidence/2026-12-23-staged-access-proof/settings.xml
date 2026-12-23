@@ -1,0 +1,1 @@
+<settings><mirrors><mirror><id>central-offline</id><mirrorOf>central</mirrorOf><url>file:///central</url></mirror></mirrors></settings>

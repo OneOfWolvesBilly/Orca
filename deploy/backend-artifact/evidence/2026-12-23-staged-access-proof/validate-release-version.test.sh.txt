@@ -1,0 +1,14 @@
+ok - accepts an exact semantic release version
+ok - accepts a major-zero semantic release version
+ok - rejects an absent release version
+ok - rejects a blank release version
+ok - rejects a literal null release version
+ok - rejects a malformed release version
+ok - rejects an incomplete semantic version
+ok - rejects a snapshot release version
+ok - rejects a Maven version range
+ok - rejects the LATEST alias
+ok - rejects the RELEASE alias
+ok - rejects duplicate release-version inputs
+ok - rejects an untyped control character
+All release version validation tests passed.

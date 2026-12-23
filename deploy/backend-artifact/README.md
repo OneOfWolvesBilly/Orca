@@ -1,13 +1,20 @@
 # Backend artifact release candidate
 
-## Access development verification (2026-12-22)
+## Access consumer verification
 
-The [reference-core-04 checkpoint](../../docs/ddd/reference-core/04-consumer-owned-access-decision.md#independent-consumer-and-artifact-green-2026-12-22)
-records a local development assembly and 41 standalone tests. A committed
-candidate with verified MariaDB evidence is still required. The staged
-record below covers only the earlier auth/audit contract.
+The [development run](../../docs/ddd/reference-core/04-consumer-owned-access-decision.md#independent-consumer-and-artifact-green-2026-12-22)
+used a local 0.0.0 assembly and H2. The private candidate below was built
+from committed source and tested against MariaDB.
 
-## Current Staged Verification (2026-11-09)
+## Current Staged Verification (2026-12-23)
+
+[Private candidate 0.2.0](evidence/2026-12-23-staged-access-proof/README.md) was built from `b68b963`.
+Both policy hosts passed on Java 21 and MariaDB 11.8.10. Each of two fresh
+consumer builds passed 41 tests. The first applied V1–V8 to an empty schema.
+The second found V8 and left the migration history unchanged. Publication
+and authenticated retrieval remain open under deployment-03.
+
+## Earlier Audit Verification (2026-11-09)
 
 Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private
 staged artifact proof for `io.github.oneofwolvesbilly:orca:0.1.0` on Temurin

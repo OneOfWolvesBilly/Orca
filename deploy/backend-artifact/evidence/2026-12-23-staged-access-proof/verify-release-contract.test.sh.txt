@@ -1,0 +1,54 @@
+ok - uses a CI-friendly version in the root reactor
+ok - uses a CI-friendly version in the backend artifact
+ok - keeps the repository fixture aligned with the CI-friendly version
+ok - defaults development builds to a snapshot changelist
+ok - defines the backend artifact release profile
+ok - flattens the Maven 3 consumer POM
+ok - attaches backend sources
+ok - attaches backend Javadoc
+ok - defines the GitHub Packages publication profile
+ok - uses the standard Maven deploy plugin
+ok - uses the external GitHub server identity
+ok - targets the Orca GitHub Packages registry
+ok - requires the release gate before GitHub publication
+ok - rejects snapshot publication to GitHub Packages
+ok - enforces dependency convergence
+ok - does not retain the Central Publisher extension
+ok - does not require GPG for GitHub Packages
+ok - publishes project URL metadata
+ok - publishes license metadata
+ok - publishes developer metadata
+ok - publishes source control metadata
+ok - provides the release candidate build command
+ok - provides the release version validator
+ok - provides the staged candidate verification command
+ok - provides the GitHub Package verification command
+ok - parses the release candidate build command
+ok - parses the release version validator
+ok - parses the staged candidate verification command
+ok - parses the GitHub Package verification command
+ok - candidate build never pushes Git state
+ok - candidate build never creates a Git tag
+ok - candidate build never activates GitHub publication
+ok - candidate build never uses the GitHub Packages profile
+ok - candidate build injects verified Java evidence
+ok - candidate build injects verified database evidence
+ok - GitHub verification uses the canonical package repository
+ok - GitHub verification requires external Maven settings
+ok - GitHub verification never embeds a token
+ok - candidate build rejects absent compatibility evidence
+ok - provides an independent consumer POM
+ok - independent consumer has no Orca parent
+ok - independent consumer pins the Orca group
+ok - independent consumer pins the Orca artifact
+ok - independent consumer receives an exact Orca version
+ok - independent consumer receives its repository boundary
+ok - keeps the independent consumer outside the Orca reactor
+ok - allows only the sixteen approved Orca public types
+ok - copies neither Orca source nor Flyway migrations
+ok - provides the published artifact consumer integration test
+ok - tests login actor resolution and logout rejection
+ok - tests missing session rejection before consumer behavior
+ok - tests packaged migrations from an empty schema
+ok - tests startup against an already-current schema
+All backend artifact release contract tests passed.

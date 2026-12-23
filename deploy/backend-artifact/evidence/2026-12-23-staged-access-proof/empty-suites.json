@@ -1,0 +1,115 @@
+{
+  "io.github.oneofwolvesbilly.orcaconsumer.AccessFailureMatrixTest": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "associationAndActorCannotBeForged",
+      "unsupportedActionNeverRuns",
+      "nullGateArgumentsStopBeforePolicy",
+      "gateRejectsNullArgumentsWithoutEffects",
+      "callbackFailureRunsExactlyOnce",
+      "policyCannotChooseErrorOrRetry",
+      "existingCallbackClassificationSurvives",
+      "sessionMustPrecedeValidation",
+      "startupRejectsMissingOrAmbiguousBindings",
+      "exactBodyAndNoSelectorInjection"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orcaconsumer.AccessHostATest": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "associationAndActorCannotBeForged",
+      "unsupportedActionNeverRuns",
+      "memberAllowedUntilEligibilityChanges"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orcaconsumer.AccessHostBTest": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "associationAndActorCannotBeForged",
+      "unsupportedActionNeverRuns",
+      "sameMemberNeedsExplicitGrant"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orcaconsumer.AccessPublicCompilationTest": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "oneArtifactSuppliesTheEntireContract",
+      "validUseCompilesBeforeInvalidArgumentsAreRejected",
+      "resolvedCompatibilityNamesThePinnedVersionAndExactAccessTypes",
+      "rejectsEveryInvalidComponentAndPreservesOpaqueValues"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orcaconsumer.AuditArtifactConsumerTest": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "explicit_calls_and_recorder_failure_remain_observable",
+      "invalid_mapper_input_never_reaches_recorder",
+      "artifact_declares_exact_supported_audit_api",
+      "full_envelope_and_immutable_metadata_survive_artifact_boundary",
+      "missing_recorder_fails_consumer_wiring",
+      "spring_consumer_explicitly_wires_replaceable_recorders_and_exact_safe_mapping"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orcaconsumer.AuditArtifactFailureMatrixTest": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "metadata_null_duplicate_and_erased_inputs_never_reach_recorder",
+      "identifier_and_entry_constructor_factory_paths_match",
+      "both_metadata_paths_defensively_copy_and_preserve_record_values",
+      "required_and_optional_fields_reject_before_recording"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orcaconsumer.AuditPublicCompilationTest": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "independent_compiler_requires_only_jdk_and_resolved_artifact",
+      "malformed_signatures_fail_for_type_errors_after_positive_control",
+      "every_public_signature_closes_over_jdk_and_seven_approved_types"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orcaconsumer.ConsumerRuntimeFailureTest": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "blank_malformed_and_literal_null_urls_prevent_startup",
+      "missing_required_datasource_url_prevents_startup",
+      "null_datasource_provider_prevents_startup",
+      "duplicate_datasource_definitions_prevent_startup"
+    ]
+  },
+  "io.github.oneofwolvesbilly.orcaconsumer.PublishedArtifactConsumerTest": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "login_resolves_public_actor_and_logout_rejects_reuse",
+      "startup_against_current_schema_does_not_add_migration",
+      "packaged_migrations_start_an_empty_schema",
+      "missing_session_rejects_before_consumer_command"
+    ]
+  }
+}

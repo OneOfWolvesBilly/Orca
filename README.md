@@ -1,18 +1,22 @@
 # Orca
 
-## Consumer-owned Access Decision (2026-11-29)
+## Consumer-owned Access Decision
 
 [reference-core-04](docs/specs/reference-core/04-consumer-owned-access-decision.md)
-specifies an opt-in boundary through which each embedded application supplies
-its own organization/resource permission policy. Orca retains authentication
-ownership and conditionally executes the checked operation. Existing group
-rules remain unchanged and are not imposed on consuming products. SDD
-and DDD are complete; pure Java value/gate tests and implementation pass locally.
-Spring/HTTP and standalone development-artifact tests pass locally.
-Committed staged and published access proof remain pending. This
-is not a supported API in the existing staged artifact or a release claim.
+is implemented. An embedded application can enable access control alongside
+embedded auth and supply one policy. Orca supplies the authenticated actor.
+The application checks membership, resource ownership and permission. Only
+ALLOW runs the protected operation. Existing auth-only handlers are unchanged.
 
-## Current Staged Verification (2026-11-09)
+## Current Staged Verification (2026-12-23)
+
+[Private candidate 0.2.0](deploy/backend-artifact/evidence/2026-12-23-staged-access-proof/README.md) was built from `b68b963`.
+Both policy hosts passed on Java 21 and MariaDB 11.8.10. Each of two fresh
+consumer builds passed 41 tests. The first applied V1–V8 to an empty schema.
+The second found V8 and left the migration history unchanged. Publication
+and authenticated retrieval remain open under deployment-03.
+
+## Earlier Audit Verification (2026-11-09)
 
 Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private
 staged artifact proof for `io.github.oneofwolvesbilly:orca:0.1.0` on Temurin
@@ -130,15 +134,11 @@ reference surfaces without copying Orca source or importing internal packages.
 
 The baseline slices for embedded auth, stable errors, reusable audit recording,
 React login composition, and the protected-session fixture are implemented.
-The reference-core-03 / deployment-03 repair now specifies the exact supported
-audit API and independent artifact consumer proof. Its implementation and local
-verification now pass, including a real standalone consumer of the development
-artifact. Committed staged verification and exact Java 21/MariaDB evidence now pass;
-published retrieval remains pending. Development assembly is not release evidence.
+The standalone consumer verified the auth, audit and opt-in access contracts
+in private staging. The first public release version remains undecided.
 
-Core V1 is not released: the audit delivery repair remains unfinished, safe
-structured logging and correlation require their own authoritative slice, and
-GitHub Packages delivery still requires explicitly authorized publication and
+Core V1 is unreleased. Safe structured logging and correlation require their
+own authoritative slice. GitHub Packages delivery requires authorized publication and
 authenticated retrieval from a clean standalone consumer. Staged candidate
 proof is separate from published-version evidence.
 

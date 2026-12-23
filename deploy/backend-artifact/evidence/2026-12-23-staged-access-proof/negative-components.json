@@ -1,0 +1,19 @@
+{
+  "control": "accepted",
+  "missing-component": "Missing or substituted component",
+  "corrupt-jar": "File is not a zip file",
+  "wrong-pom": "Consumer POM coordinate mismatch",
+  "duplicate-entry": "Duplicate archive member",
+  "multiple-versions": "Multiple Orca versions in isolated repository",
+  "wrong-origin": "Component resolved outside selected repository",
+  "wrong-source": "Source commit mismatch",
+  "wrong-runtime": "Compatibility evidence mismatch",
+  "wrong-hash": "Component checksum mismatch",
+  "missing-auth": "Missing public API member",
+  "missing-audit": "Missing public API member",
+  "missing-access-binary": "Missing public API member",
+  "missing-access-source": "Missing public API member",
+  "missing-access-doc": "Missing public API member",
+  "leaked-fixture": "Test asset in artifact",
+  "bad-api": "Public API declaration mismatch"
+}

@@ -1,6 +1,14 @@
 # Orca Capability Map
 
-## Current Staged Verification (2026-11-09)
+## Current Staged Verification (2026-12-23)
+
+[Private candidate 0.2.0](../../deploy/backend-artifact/evidence/2026-12-23-staged-access-proof/README.md) was built from `b68b963`.
+Both policy hosts passed on Java 21 and MariaDB 11.8.10. Each of two fresh
+consumer builds passed 41 tests. The first applied V1–V8 to an empty schema.
+The second found V8 and left the migration history unchanged. Publication
+and authenticated retrieval remain open under deployment-03.
+
+## Earlier Audit Verification (2026-11-09)
 
 Committed source `f60772e357ac5086ecd40d7b8bf3b2c194e445a8` now has private
 staged artifact proof for `io.github.oneofwolvesbilly:orca:0.1.0` on Temurin
@@ -332,16 +340,15 @@ Development status: implemented baselines / specified and planned gaps.
 
 ### Selected Slice: Consumer-owned Access Decision
 
-`reference-core-04` has completed SDD and DDD; pure Java value/gate GREEN passes
-locally. Spring/HTTP and standalone development-artifact tests pass locally.
-Committed staged and published access proof remain pending.
+`reference-core-04` is implemented and verified in private staging.
+
 Its single outcome is conditional execution of a
 protected consumer operation using that host's policy. Auth owns actor
 identity; each consumer owns organization membership, resource association
 and action rules. No shared group model, policy store or role builder is
 introduced. The exact new access API and independent consumer proof are
-verified against the local development assembly only. Existing organization and
-auth-only behavior remain unchanged. This work does not close OPS or the
+verified against the same four components in two clean builds. Existing
+organization and auth-only behavior remain unchanged. This work does not close OPS or the
 publication gates.
 
 These capabilities are not organization or auth domain behavior. They are
