@@ -205,11 +205,27 @@ If a hypothesis is unavoidable, print:
 
 Unless the user explicitly authorizes a later phase, stop at the allowed phase.
 
+## Slice session boundary
+
+- Each session belongs to one behavior slice, even when several slices
+  belong to the same feature. Keep its title and work tied to that slice.
+- In a new session, the user's opening task establishes that session's own
+  slice or candidate, even if the prompt calls it "the next slice" or cites
+  a previous slice for context. Execute the authorized work under the normal
+  workflow gates. Do not repeat the handoff or require another new session.
+- The prompt-only restriction applies exclusively to a session already
+  assigned to a different slice. In that older session, provide at most a
+  copyable opening prompt using existing handoff facts, then stop. Do not
+  begin the other slice's discovery, intake, file edits or Git operations,
+  even if requested there. Do not automatically create or start a new chat.
+- Example: the reference-core-04 session stops after providing a prompt
+  for reference-core-05. When the user submits that prompt in a new session
+  authorizing discovery and intake, that session performs both for
+  reference-core-05 and stops before SDD.
+
 ## Slice session naming
 
-- Keep one behavior slice per session. Start a new session for the next
-  slice, even when both belong to the same feature. Never rename a completed
-  slice's session to track a different slice.
+- Never rename a session to track a different slice.
 - As soon as the formal spec ID is confirmed through intake, or immediately
   when resuming a slice with a confirmed ID, automatically rename the current
   Codex session to `<spec ID>｜Slice <label>｜Orca <feature title>`.
