@@ -1,26 +1,50 @@
 package io.github.oneofwolvesbilly.orca.auth.web;
 
 import io.github.oneofwolvesbilly.orca.OrcaApplication;
+import io.github.oneofwolvesbilly.orca.auth.application.AuthenticatedSessionRepository;
+import io.github.oneofwolvesbilly.orca.auth.application.LoginFailureAuditRecordRepository;
+import io.github.oneofwolvesbilly.orca.auth.application.LogoutSessionUseCase;
+import io.github.oneofwolvesbilly.orca.auth.application.PasswordLoginUseCase;
+import io.github.oneofwolvesbilly.orca.auth.domain.AuthenticatedSessionId;
+import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.context.WebApplicationContext;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.sql.Timestamp;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.atMostOnce;
+import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.mockingDetails;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
 @SpringBootTest(classes = OrcaApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles("test")
@@ -29,6 +53,17 @@ class LogoutSessionWebIntegrationTest {
     private static final String ACTIVE_SESSION_ID = "active-session";
     private static final String EXPIRED_SESSION_ID = "expired-session";
     private static final String REVOKED_SESSION_ID = "revoked-session";
+
+    // Decoding this different opaque value would select ACTIVE_SESSION_ID.
+    private static final String ENCODED_ALIAS = "%61ctive-session";
+    private static final String MALFORMED = "%%%bad%%%";
+    private static final String UNKNOWN = "unknown-private";
+    private static final JsonMapper JSON = JsonMapper.builder().build();
+
+    @MockitoSpyBean LogoutSessionUseCase logout;
+    @MockitoSpyBean AuthenticatedSessionRepository sessions;
+    @MockitoSpyBean PasswordLoginUseCase login;
+    @MockitoSpyBean LoginFailureAuditRecordRepository audits;
 
     @LocalServerPort
     private int port;
@@ -53,6 +88,8 @@ class LogoutSessionWebIntegrationTest {
 
     @Test
     void logout_revokes_only_the_presented_active_session_and_protected_commands_reject_it() throws Exception {
+        createSession("other-active", "2026-05-29 00:00:00", "2999-01-01 00:00:00", null);
+        var expected = sessionRows();
         HttpResponse<String> logoutResponse = postLogout(ACTIVE_SESSION_ID);
 
         assertSafeLogoutResponse(logoutResponse);
@@ -62,82 +99,144 @@ class LogoutSessionWebIntegrationTest {
                 ACTIVE_SESSION_ID
         );
         assertNotNull(revokedAt);
-        assertNull(jdbcTemplate.queryForObject(
-                "SELECT revoked_at FROM auth_authenticated_sessions WHERE session_id = ?",
-                Timestamp.class,
-                EXPIRED_SESSION_ID
-        ));
-        assertEquals(3, jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM auth_authenticated_sessions",
-                Integer.class
-        ));
+        expected.stream().filter(row -> ACTIVE_SESSION_ID.equals(row.get("session_id")))
+                .findFirst().orElseThrow().put("revoked_at", revokedAt);
+        assertEquals(expected, sessionRows());
+        var order = inOrder(logout, sessions);
+        order.verify(logout).handle(any());
+        order.verify(sessions).findBySessionId(AuthenticatedSessionId.of(ACTIVE_SESSION_ID));
+        order.verify(sessions).saveRevocation(any());
+        verifyNoMoreInteractions(logout, sessions);
+        verifyNoInteractions(login, audits);
 
         HttpResponse<String> protectedCommandResponse = postProtectedCommand(ACTIVE_SESSION_ID);
 
-        assertEquals(401, protectedCommandResponse.statusCode());
+        assertError(protectedCommandResponse, 401, "UNAUTHENTICATED");
         assertFalse(protectedCommandResponse.body().contains(ACTIVE_SESSION_ID));
         assertFalse(protectedCommandResponse.body().contains("revoked"));
     }
 
-    @Test
-    void logout_returns_the_same_safe_response_for_no_active_session_conditions() throws Exception {
-        HttpResponse<String> missing = postLogout(null);
-        HttpResponse<String> blank = postLogout("");
-        HttpResponse<String> unknown = postLogout("unknown-session");
-        HttpResponse<String> expired = postLogout(EXPIRED_SESSION_ID);
-        HttpResponse<String> revoked = postLogout(REVOKED_SESSION_ID);
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {UNKNOWN, MALFORMED, "active-session-tampered", ENCODED_ALIAS,
+            EXPIRED_SESSION_ID, REVOKED_SESSION_ID})
+    void inactive_logout_preserves_all_sessions(String value) throws Exception {
+        var before = sessionRows();
+        var response = postLogout(value);
 
-        assertSafeLogoutResponse(missing);
-        assertSafeLogoutResponse(blank);
-        assertSafeLogoutResponse(unknown);
-        assertSafeLogoutResponse(expired);
-        assertSafeLogoutResponse(revoked);
-        assertEquals(missing.statusCode(), blank.statusCode());
-        assertEquals(missing.statusCode(), unknown.statusCode());
-        assertEquals(missing.statusCode(), expired.statusCode());
-        assertEquals(missing.statusCode(), revoked.statusCode());
-        assertEquals(missing.body(), blank.body());
-        assertEquals(missing.body(), unknown.body());
-        assertEquals(missing.body(), expired.body());
-        assertEquals(missing.body(), revoked.body());
-        assertNull(jdbcTemplate.queryForObject(
-                "SELECT revoked_at FROM auth_authenticated_sessions WHERE session_id = ?",
-                Timestamp.class,
-                ACTIVE_SESSION_ID
-        ));
-        assertNull(jdbcTemplate.queryForObject(
-                "SELECT revoked_at FROM auth_authenticated_sessions WHERE session_id = ?",
-                Timestamp.class,
-                EXPIRED_SESSION_ID
-        ));
+        assertAll(
+                () -> assertSafeLogoutResponse(response),
+                () -> assertEquals(before, sessionRows()),
+                () -> assertInactiveCalls(value)
+        );
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {UNKNOWN, MALFORMED})
+    void mvc_logout_treats_malformed_and_unknown_cookies_alike(
+            String value, @Autowired WebApplicationContext context) throws Exception {
+        var mvc = MockMvcBuilders.webAppContextSetup(context).build();
+        var result = mvc.perform(post("/api/auth/logout")
+                .cookie(new Cookie("ORCA_SESSION", value))
+                .contentType("application/json").content("{}")).andReturn();
+        var response = result.getResponse();
+        var failure = result.getResolvedException();
+        assertAll(
+                () -> assertInactiveCalls(value),
+                () -> assertEquals(204, response.getStatus(), () -> failure == null ? "MVC logout" :
+                        failure.getClass().getSimpleName() + " " + Arrays.stream(failure.getStackTrace())
+                                .limit(6).map(frame -> frame.getClassName() + "." + frame.getMethodName()).toList()
+                                + " logout=" + mockingDetails(logout).getInvocations().size()
+                                + " sessions=" + mockingDetails(sessions).getInvocations().size()
+                                + " code=" + JSON.readTree(response.getContentAsByteArray()).path("code").asString()),
+                () -> assertEquals(0, response.getContentAsByteArray().length),
+                () -> assertTrue(response.getHeaders("Set-Cookie").isEmpty()),
+                () -> assertTrue(response.getHeaders("Orca-Session-Expires-At").isEmpty())
+        );
+    }
+
+    private void assertInactiveCalls(String value) {
+        verifyNoInteractions(login, audits);
+        verify(sessions, never()).create(any());
+        verify(sessions, never()).saveRevocation(any());
+        verify(sessions, never()).findAuthenticatedUserIdBySessionId(any(), any());
+        if (value == null || value.isBlank() || MALFORMED.equals(value) || ENCODED_ALIAS.equals(value)) {
+            verify(logout, atMostOnce()).handle(any());
+            verify(sessions, atMostOnce()).findBySessionId(any());
+        } else {
+            verify(logout).handle(any());
+            verify(sessions).findBySessionId(AuthenticatedSessionId.of(value));
+        }
+        verifyNoMoreInteractions(logout, sessions);
+    }
+
+    private List<Map<String, Object>> sessionRows() {
+        return jdbcTemplate.queryForList("SELECT * FROM auth_authenticated_sessions ORDER BY session_id");
+    }
+
+    @Test
+    void only_the_session_cookie_can_select_an_active_session() throws Exception {
+        var before = sessionRows();
+        var request = HttpRequest.newBuilder(URI.create(logoutUri() + "?sessionId=" + ACTIVE_SESSION_ID))
+                .header("Content-Type", "application/json")
+                .header("Cookie", "OTHER=" + ACTIVE_SESSION_ID)
+                .header("ORCA_SESSION", ACTIVE_SESSION_ID)
+                .POST(HttpRequest.BodyPublishers.ofString("{}"))
+                .build();
+
+        assertSafeLogoutResponse(client.send(request, HttpResponse.BodyHandlers.ofString()));
+        assertEquals(before, sessionRows());
+        assertInactiveCalls(null);
+        verifyNoInteractions(sessions);
     }
 
     @Test
     void logout_is_not_exposed_as_get() throws Exception {
         HttpRequest request = HttpRequest.newBuilder(logoutUri())
+                .header("Cookie", "ORCA_SESSION=" + ACTIVE_SESSION_ID)
                 .GET()
                 .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-        assertEquals(405, response.statusCode());
+        verifyNoInteractions(logout, sessions, login, audits);
+        assertError(response, 405, "METHOD_NOT_ALLOWED");
     }
 
-    @Test
-    void logout_rejects_a_session_id_in_the_request_body_without_revoking_a_session() throws Exception {
-        HttpResponse<String> response = postLogout(null, """
-                {
-                  "sessionId": "active-session"
-                }
-                """);
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {ACTIVE_SESSION_ID, MALFORMED})
+    void non_empty_body_cannot_select_a_session(String value) throws Exception {
+        assertInvalidBody(value, "{\"sessionId\":\"active-session\"}");
+    }
 
-        assertEquals(400, response.statusCode());
-        assertFalse(response.body().contains(ACTIVE_SESSION_ID));
-        assertNull(jdbcTemplate.queryForObject(
-                "SELECT revoked_at FROM auth_authenticated_sessions WHERE session_id = ?",
-                Timestamp.class,
-                ACTIVE_SESSION_ID
-        ));
+    @ParameterizedTest
+    @ValueSource(strings = {"", "null", "{", "[]", "true", "{\"unexpected\":null}"})
+    void invalid_body_cannot_select_a_session(String body) throws Exception {
+        assertInvalidBody(ACTIVE_SESSION_ID, body);
+    }
+
+    private void assertInvalidBody(String value, String body) throws Exception {
+        var before = sessionRows();
+        var response = postLogout(value, body);
+        verifyNoInteractions(logout, sessions, login, audits);
+        assertEquals(before, sessionRows());
+        assertError(response, 400, "VALIDATION_ERROR");
+    }
+
+    private static void assertError(HttpResponse<String> response, int status, String code) {
+        var error = JSON.readTree(response.body());
+        assertAll(
+                () -> assertEquals(status, response.statusCode()),
+                () -> assertEquals(status, error.path("status").intValue()),
+                () -> assertEquals(code, error.path("code").asString()),
+                () -> assertEquals(3, error.size()),
+                () -> assertFalse(error.path("message").asString("").isBlank()),
+                () -> assertFalse(response.body().contains(ACTIVE_SESSION_ID)),
+                () -> assertFalse(response.body().contains(MALFORMED)),
+                () -> assertTrue(response.headers().allValues("Set-Cookie").isEmpty()),
+                () -> assertTrue(response.headers().allValues("Orca-Session-Expires-At").isEmpty())
+        );
     }
 
     private void createSession(String sessionId, String createdAt, String expiresAt, String revokedAt) {
@@ -186,9 +285,11 @@ class LogoutSessionWebIntegrationTest {
     }
 
     private static void assertSafeLogoutResponse(HttpResponse<String> response) {
-        assertEquals(204, response.statusCode());
-        assertEquals("", response.body());
-        List<String> setCookies = response.headers().allValues("Set-Cookie");
-        assertTrue(setCookies.isEmpty());
+        assertAll(
+                () -> assertEquals(204, response.statusCode()),
+                () -> assertEquals("", response.body()),
+                () -> assertTrue(response.headers().allValues("Set-Cookie").isEmpty()),
+                () -> assertTrue(response.headers().allValues("Orca-Session-Expires-At").isEmpty())
+        );
     }
 }

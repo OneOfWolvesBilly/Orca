@@ -1,5 +1,7 @@
 # DDD Derivation - 11 Logout and Session Revocation
 
+Status: Approved / Implemented.
+
 This note is **derived from**
 `docs/specs/auth/11-logout-session-revocation.md`.
 It does not introduce new behavior.

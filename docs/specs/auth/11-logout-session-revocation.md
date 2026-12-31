@@ -1,5 +1,7 @@
 # Spec 11 - Logout and Session Revocation
 
+Status: Approved / Implemented.
+
 ## Goal
 
 Allow a user or API client to explicitly end the presented auth-owned
@@ -263,6 +265,25 @@ active session is presented.
 
 All client-visible responses for non-active logout session conditions must avoid
 identifying the failed session condition.
+
+## Verification Mapping
+
+| Obligation | Automated evidence |
+| --- | --- |
+| POST only, empty object, stable rejection before session selection | `LogoutSessionWebIntegrationTest` checks GET, invalid bodies and non-empty objects including a malformed cookie, with no use case or repository calls on rejection. |
+| Only the presented opaque cookie selects a session | `LogoutSessionWebIntegrationTest` checks alternate inputs, a percent-encoded alias and unchanged session rows for inactive logout. |
+| Indistinguishable empty 204 without replacement credentials | `LogoutSessionWebIntegrationTest` checks active and inactive HTTP responses, compares malformed and unknown cookies in MockMvc, and checks cookie and expiry headers. |
+| Revoke once without renewal, replacement or unrelated changes | `AuthenticatedSessionTest`, `LogoutSessionUseCaseTest`, `JdbcAuthenticatedSessionRepositoryTest` and `LogoutSessionWebIntegrationTest` cover lifetime, persistence, call order and session snapshots. |
+| Invalid ownership, expiry and revocation prevent protected execution | `ResolveCurrentUserContextFromSessionUseCaseTest` covers an unregistered owner. `EmbeddedAuthConsumerContractTest` checks rejection and zero command executions for expired and revoked sessions. |
+| Preserve password login and failure audit behavior | `PasswordLoginWebIntegrationTest` covers login outcomes. `LogoutSessionWebIntegrationTest` checks that logout invokes neither login nor failure audit storage. |
+
+## Affected and Superseded Documents
+
+The [auth-11 DDD note](../../ddd/auth/11-logout-session-revocation.md) derives
+the logout boundary from this spec. The cookie binding repair supersedes no
+contract. `auth-09` and `auth-12` retain protected session handling,
+`auth-13` retains expiry coordination and `reference-core-01` retains API
+error mapping.
 
 ## Non-Goals
 
